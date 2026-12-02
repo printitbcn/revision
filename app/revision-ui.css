@@ -294,4 +294,14 @@ html[data-theme="light"] .rev-error {
   .rev-card {
     padding: 24px 18px;
   }
+  /* 16px evita que iPhone haga zoom al escribir. */
+  .rev-input {
+    font-size: 16px;
+  }
+  .rev-login {
+    padding-top: max(96px, calc(72px + env(safe-area-inset-top, 0px)));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(40px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+  }
 }

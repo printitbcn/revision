@@ -47,6 +47,13 @@ export const ACCOUNTS: Account[] = [
     login: "armand sole",
     passwordHash: "scrypt$16384$8$1$hY1424D8UgNydhNcK7AjWg$ZRK2sTdjpoUdhESGk_XdAwziuY4ukgykBsfLepGqRiA",
   },
+  {
+    id: "projects@printitbcn.com",
+    label: "Projects",
+    role: "viewer",
+    login: "projects@printitbcn.com",
+    passwordHash: "scrypt$16384$8$1$eMTOxunSMzS3SSY6eAzTJw$KsAeULx1q570koEbrDBgwPQyEn2iBmkHKn6pQvYgnY8",
+  },
 ];
 
 /** Minúsculas, sin acentos y con un solo espacio: "Armand Solé" = "armand sole". */
