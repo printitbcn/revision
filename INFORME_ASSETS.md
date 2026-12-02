@@ -49,6 +49,9 @@
 - `media/aplicaciones/lightbox/p50-placements-update.mov`
 - `media/aplicaciones/lightbox/rigidos presentación corregido print it .mov`
 - `media/aplicaciones/lightbox/tecnico-lightbox-a-pared-p100.mov`
+- `media/aplicaciones/luminarias/DYNAMIC RGBw/TECNIC DYNAMIC RGBw Tira led PRINT IT.mov`
+- `media/aplicaciones/luminarias/DYNAMIC RGBw/Dynamic RGB PRINT IT placements .mov`
+- `media/aplicaciones/luminarias/LUXPANEL DEF PLACEMENTS.mov`
 - `media/aplicaciones/luminarias/ACTION DYNAMIC RGBW .mov`
 - `media/aplicaciones/luminarias/DYNAMIC RGBw/DYNAMNIC RGB PLACEMENTS .mp4`
 - `media/aplicaciones/luminarias/DYNAMIC RGBw/EXTERIOR RGBW.jpg`
