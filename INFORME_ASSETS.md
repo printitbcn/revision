@@ -1,7 +1,7 @@
 # INFORME_ASSETS — catálogo revisión
 
-- **Fuente:** `https://github.com/printitbcn/cat-logo-2026-.git` rama `redesign-home` @ `1bf5db0`
-- **Copiados:** 141 archivos
+- **Fuente:** `https://github.com/printitbcn/cat-logo-2026-.git` rama `redesign-home` @ `62bcc0f`
+- **Copiados:** 174 archivos
 - **Carpetas excluidas:** revisar/, videos_1080p/, node_modules/, .git/, .cursor/
 
 ## Copiado
@@ -10,54 +10,87 @@
 - `components/home/home.css`
 - `components/home/home.js`
 - `index.html`
-- `media/aplicaciones/aereos/aereo-sin-luz-ok-def.mov`
-- `media/aplicaciones/aereos/bombilla-led-e40.svg`
-- `media/aplicaciones/aereos/campana-led-ufo-200w.svg`
-- `media/aplicaciones/aereos/circular-con-luz-pro.mp4`
-- `media/aplicaciones/aereos/circular-sin-luz-placements-def.mov`
-- `media/aplicaciones/aereos/cubos-placements-def.mov`
+- `media/aplicaciones/aereos/AEREO SIN LUZ OK DEF.mov`
+- `media/aplicaciones/aereos/CIRCULAR SIN LUZ PLACEMENTS PRINT IT.mp4`
+- `media/aplicaciones/aereos/CIRCULARES CON LUZ print it .mov`
+- `media/aplicaciones/aereos/CUBOS PLACEMENTS PRINT IT.mov`
+- `media/aplicaciones/aereos/FRISO tecnico PRINT IT .mov`
+- `media/aplicaciones/aereos/FRISOS CON Y SIN LUZ .mov`
+- `media/aplicaciones/aereos/TECNICO AEREO P36 M1614.mov`
 - `media/aplicaciones/aereos/exteirior-cubo.jpg`
-- `media/aplicaciones/aereos/friso-def-montaje-tecnico.mov`
+- `media/aplicaciones/aereos/friso exterior .png`
+- `media/aplicaciones/aereos/friso interior.png`
 - `media/aplicaciones/aereos/frisos-aereos-varios.mp4`
 - `media/aplicaciones/aereos/frisos-con-y-sin-luz-placements.mov`
-- `media/aplicaciones/aereos/frisos-primeros.mov`
 - `media/aplicaciones/aereos/interior-aligned.png`
-- `media/aplicaciones/aereos/tecnico-aereo-p36.mov`
 - `media/aplicaciones/aereos/tecnico-cubos.mov`
-- `media/aplicaciones/lightbox/exterior-aligned.png`
+- `media/aplicaciones/lightbox/DYNAIMC WHITE PLACEMENTS PRINT IT.mov`
+- `media/aplicaciones/lightbox/LUXPANEL DEF PLACEMENTS dec.mov`
+- `media/aplicaciones/lightbox/LUXPANEL EXERIOR fondo negro reflejo.jpg`
+- `media/aplicaciones/lightbox/LUXPANEL TECNICO DEF CORTADO.mov`
+- `media/aplicaciones/lightbox/PIXEL LED PLACEMENTS DEF.mp4`
 - `media/aplicaciones/lightbox/exterior-p50-a-pared.jpg`
 - `media/aplicaciones/lightbox/interior-aligned.png`
+- `media/aplicaciones/lightbox/interior-p120-lightbox.jpg`
+- `media/aplicaciones/lightbox/lightbox PIXEL LED TECNICO.mov`
+- `media/aplicaciones/lightbox/lightbox a pared p50 s12.mov`
+- `media/aplicaciones/lightbox/lightbox-a-pared-120-exterior.jpg`
 - `media/aplicaciones/lightbox/lightbox-a-pared-interior-mercedes.jpg`
 - `media/aplicaciones/lightbox/lightbox-completo-def.jpg`
 - `media/aplicaciones/lightbox/lightbox-doble-cara-delante.jpg`
 - `media/aplicaciones/lightbox/lightbox-doble-cara-interior.jpg`
-- `media/aplicaciones/lightbox/lightbox-exterior.jpg`
-- `media/aplicaciones/lightbox/lightbox-mercedes-exterior-p50.jpg`
 - `media/aplicaciones/lightbox/lightbox-miniatura.png`
-- `media/aplicaciones/lightbox/lightbox-pared-exterior-compare.jpg`
-- `media/aplicaciones/lightbox/lightbox-pared-interior-led.png`
 - `media/aplicaciones/lightbox/lightbox-tecnico-doble-cara.mov`
 - `media/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mov`
-- `media/aplicaciones/lightbox/lux-exterior-def.png`
 - `media/aplicaciones/lightbox/lux-exterior.png`
-- `media/aplicaciones/lightbox/luxpanel-def-placements.mov`
-- `media/aplicaciones/lightbox/luxpanel-definitivo-sin-logo-montblanc.mov`
+- `media/aplicaciones/lightbox/p120-lightboxes-def-poster.jpg`
 - `media/aplicaciones/lightbox/p120-lightboxes-def.mp4`
-- `media/aplicaciones/lightbox/p50-backlight-tecnico.mov`
+- `media/aplicaciones/lightbox/p50-placements-update-poster.jpg`
 - `media/aplicaciones/lightbox/p50-placements-update.mov`
+- `media/aplicaciones/lightbox/rigidos presentación corregido print it .mov`
 - `media/aplicaciones/lightbox/tecnico-lightbox-a-pared-p100.mov`
-- `media/aplicaciones/luminarias/Dynamic placements .mov`
+- `media/aplicaciones/luminarias/ACTION DYNAMIC RGBW .mov`
+- `media/aplicaciones/luminarias/DYNAMIC RGBw/DYNAMNIC RGB PLACEMENTS .mp4`
+- `media/aplicaciones/luminarias/DYNAMIC RGBw/EXTERIOR RGBW.jpg`
+- `media/aplicaciones/luminarias/DYNAMIC RGBw/Tecnico Dynamic RGB.mov`
+- `media/aplicaciones/luminarias/INTERIOR DUNAMIC RGB .jpg`
+- `media/aplicaciones/luminarias/LUMINARIA ON OFF S12 DEF TECNICO .mov`
+- `media/aplicaciones/luminarias/TUNABLE RECTIFIED PLACEMENTS 916.mov`
+- `media/aplicaciones/luminarias/TUNABLE WHITE TECHNICAL VIDEO.mov`
+- `media/aplicaciones/luminarias/custom-1.png`
+- `media/aplicaciones/luminarias/custom-2.png`
+- `media/aplicaciones/luminarias/def-p100-hex-on-off.mov`
+- `media/aplicaciones/luminarias/dimmer-def-def-def.mp4`
+- `media/aplicaciones/luminarias/dimmer-placements.mp4`
+- `media/aplicaciones/luminarias/exterior-on-off-p100.png`
+- `media/aplicaciones/luminarias/exterior-pixel-led-sin-logo.jpg`
+- `media/aplicaciones/luminarias/interior-nike-pixel-led.png`
+- `media/aplicaciones/luminarias/interior-on-off-p100.png`
+- `media/aplicaciones/luminarias/luminaria-indice.png`
+- `media/aplicaciones/luminarias/on off placements 2.0 .mp4`
+- `media/aplicaciones/luminarias/on-off-4k-action.mp4`
+- `media/aplicaciones/luminarias/special-custom.mov`
+- `media/aplicaciones/luminarias/special-project-led-dynamic.mp4`
+- `media/aplicaciones/luminarias/tunable-action-def-916.mp4`
+- `media/aplicaciones/luminarias/tunable-dedo-arreglo.mov`
+- `media/aplicaciones/luminarias/tunable-exterior.png`
+- `media/aplicaciones/luminarias/tunable-interior.png`
+- `media/aplicaciones/rigidos/Nyala rectificado presenta.mov`
 - `media/aplicaciones/rigidos/rigidos-miniatura.jpg`
 - `media/aplicaciones/rigidos/rigidos-nyala-def.mov`
-- `media/aplicaciones/rigidos/showroom-rigidos-print-it.mov`
 - `media/aplicaciones/totems/2.jpg`
 - `media/aplicaciones/totems/interior-totem-in-luz.png`
 - `media/aplicaciones/totems/mock-up-backdrops-backdrops-con-luz.mp4`
+- `media/aplicaciones/totems/totem dynamic white p120.mov`
+- `media/aplicaciones/totems/totem sin lux TECNICO .mov`
+- `media/aplicaciones/totems/totem-dynamic-white-exterior-aligned.png`
+- `media/aplicaciones/totems/totem-dynamic-white-interior-aligned.png`
 - `media/aplicaciones/totems/totem-placements.mov`
-- `media/aplicaciones/totems/totem-sin-luz-tecnico.mov`
 - `media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png`
+- `media/aplicaciones/vestimos/VOILE TECNICO print it.mov`
 - `media/aplicaciones/vestimos/vestimos-tu-espacio.mp4`
 - `media/aplicaciones/vestimos/vestir-espacio-def-def.mov`
+- `media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov`
 - `media/aplicaciones/vestimos/voile-miniatura.png`
 - `media/aplicaciones/vestimos/voile-tecnico-def-def.mov`
 - `media/aplicaciones/vestimos/voile-top.mov`
@@ -79,6 +112,7 @@
 - `media/brand/products/showroom-indu-2.jpg`
 - `media/brand/vid1.mp4`
 - `media/brand/video intro catalogo .mp4`
+- `media/fichas/FICHA TÉCNICA DYNAMIC RGBw - Tira LEd.pdf`
 - `media/fichas/ficha-general-totem-printit.pdf`
 - `media/fichas/ficha-tecnica-backlight-suspendido-on-off-p100-fronts-esp.pdf`
 - `media/fichas/ficha-tecnica-backlight-suspendido-on-off-p100-s12r.pdf`
@@ -96,7 +130,6 @@
 - `media/fichas/printit-aereo-circular-p35.pdf`
 - `media/fichas/printit-aereo-friso.pdf`
 - `media/perfiles/m1614.png`
-- `media/perfiles/p100-2.png`
 - `media/perfiles/p100.png`
 - `media/perfiles/p120.png`
 - `media/perfiles/p30.png`
@@ -111,6 +144,7 @@
 - `product-cubos.html`
 - `product-custom.html`
 - `product-dali-casambi.html`
+- `product-dynamic-rgbw.html`
 - `product-dynamic-white.html`
 - `product-forrado-columnas.html`
 - `product-forrado-paredes.html`
