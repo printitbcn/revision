@@ -1,7 +1,7 @@
 # INFORME_ASSETS — catálogo revisión
 
-- **Fuente:** `https://github.com/printitbcn/cat-logo-2026-.git` rama `redesign-home` @ `62bcc0f`
-- **Copiados:** 174 archivos
+- **Fuente:** `https://github.com/printitbcn/cat-logo-2026-.git` rama `redesign-home` @ `4e3b304`
+- **Copiados:** 172 archivos
 - **Carpetas excluidas:** revisar/, videos_1080p/, node_modules/, .git/, .cursor/
 
 ## Copiado
@@ -21,11 +21,9 @@
 - `media/aplicaciones/aereos/friso exterior .png`
 - `media/aplicaciones/aereos/friso interior.png`
 - `media/aplicaciones/aereos/frisos-aereos-varios.mp4`
-- `media/aplicaciones/aereos/frisos-con-y-sin-luz-placements.mov`
 - `media/aplicaciones/aereos/interior-aligned.png`
 - `media/aplicaciones/aereos/tecnico-cubos.mov`
 - `media/aplicaciones/lightbox/DYNAIMC WHITE PLACEMENTS PRINT IT.mov`
-- `media/aplicaciones/lightbox/LUXPANEL DEF PLACEMENTS dec.mov`
 - `media/aplicaciones/lightbox/LUXPANEL EXERIOR fondo negro reflejo.jpg`
 - `media/aplicaciones/lightbox/LUXPANEL TECNICO DEF CORTADO.mov`
 - `media/aplicaciones/lightbox/PIXEL LED PLACEMENTS DEF.mp4`
@@ -49,15 +47,13 @@
 - `media/aplicaciones/lightbox/p50-placements-update.mov`
 - `media/aplicaciones/lightbox/rigidos presentación corregido print it .mov`
 - `media/aplicaciones/lightbox/tecnico-lightbox-a-pared-p100.mov`
-- `media/aplicaciones/luminarias/DYNAMIC RGBw/TECNIC DYNAMIC RGBw Tira led PRINT IT.mov`
-- `media/aplicaciones/luminarias/DYNAMIC RGBw/Dynamic RGB PRINT IT placements .mov`
-- `media/aplicaciones/luminarias/LUXPANEL DEF PLACEMENTS.mov`
 - `media/aplicaciones/luminarias/ACTION DYNAMIC RGBW .mov`
-- `media/aplicaciones/luminarias/DYNAMIC RGBw/DYNAMNIC RGB PLACEMENTS .mp4`
+- `media/aplicaciones/luminarias/DYNAMIC RGBw/Dynamic RGB PRINT IT placements .mov`
 - `media/aplicaciones/luminarias/DYNAMIC RGBw/EXTERIOR RGBW.jpg`
-- `media/aplicaciones/luminarias/DYNAMIC RGBw/Tecnico Dynamic RGB.mov`
+- `media/aplicaciones/luminarias/DYNAMIC RGBw/TECNIC DYNAMIC RGBw Tira led PRINT IT.mov`
 - `media/aplicaciones/luminarias/INTERIOR DUNAMIC RGB .jpg`
 - `media/aplicaciones/luminarias/LUMINARIA ON OFF S12 DEF TECNICO .mov`
+- `media/aplicaciones/luminarias/LUXPANEL DEF PLACEMENTS.mov`
 - `media/aplicaciones/luminarias/TUNABLE RECTIFIED PLACEMENTS 916.mov`
 - `media/aplicaciones/luminarias/TUNABLE WHITE TECHNICAL VIDEO.mov`
 - `media/aplicaciones/luminarias/custom-1.png`
@@ -80,7 +76,6 @@
 - `media/aplicaciones/luminarias/tunable-interior.png`
 - `media/aplicaciones/rigidos/Nyala rectificado presenta.mov`
 - `media/aplicaciones/rigidos/rigidos-miniatura.jpg`
-- `media/aplicaciones/rigidos/rigidos-nyala-def.mov`
 - `media/aplicaciones/totems/2.jpg`
 - `media/aplicaciones/totems/interior-totem-in-luz.png`
 - `media/aplicaciones/totems/mock-up-backdrops-backdrops-con-luz.mp4`
@@ -92,7 +87,6 @@
 - `media/aplicaciones/totems/totems-backdrops-photocalls-con-luz.png`
 - `media/aplicaciones/vestimos/VOILE TECNICO print it.mov`
 - `media/aplicaciones/vestimos/vestimos-tu-espacio.mp4`
-- `media/aplicaciones/vestimos/vestir-espacio-def-def.mov`
 - `media/aplicaciones/vestimos/viste tu espacio PRINT IT.mov`
 - `media/aplicaciones/vestimos/voile-miniatura.png`
 - `media/aplicaciones/vestimos/voile-tecnico-def-def.mov`
