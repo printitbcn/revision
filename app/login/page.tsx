@@ -7,7 +7,7 @@ import { BrandLogo, ThemeButton } from "@/app/theme";
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const [email, setEmail] = useState("reche@printitbcn.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -50,12 +50,16 @@ function LoginForm() {
           catálogo no cambia.
         </p>
         <label className="rev-field">
-          Correo
+          Correo o usuario
           <input
             className="rev-input"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            type="email"
+            type="text"
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             autoComplete="username"
             required
             aria-invalid={error ? true : undefined}

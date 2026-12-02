@@ -27,7 +27,7 @@
   var shadow = host.attachShadow({ mode: "open" });
   var sheetLink = document.createElement("link");
   sheetLink.rel = "stylesheet";
-  sheetLink.href = "/revision/overlay.css?v=4";
+  sheetLink.href = "/revision/overlay.css?v=5";
   shadow.appendChild(sheetLink);
   document.documentElement.appendChild(host);
 
@@ -374,7 +374,6 @@
               elemento_selector: point.selector,
               posicion_x: point.x,
               posicion_y: point.y,
-              autor: "reche@printitbcn.com",
             }),
           })
             .then(function (r) {

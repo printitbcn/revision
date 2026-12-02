@@ -19,7 +19,9 @@ function sign(payload: string): string {
   return createHmac("sha256", secret()).update(payload).digest("base64url");
 }
 
-export function createSessionToken(kind: "user" | "admin", email: string): string {
+export type SessionKind = "user" | "admin" | "viewer";
+
+export function createSessionToken(kind: SessionKind, email: string): string {
   const exp = Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000;
   const body = `${kind}|${email}|${exp}`;
   return `${body}|${sign(body)}`;
@@ -27,7 +29,7 @@ export function createSessionToken(kind: "user" | "admin", email: string): strin
 
 export function verifySessionToken(
   token: string | undefined | null,
-  kind: "user" | "admin"
+  kind: SessionKind
 ): { ok: true; email: string } | { ok: false } {
   if (!token) return { ok: false };
   const parts = token.split("|");
@@ -59,6 +61,12 @@ export function passwordOk(input: string, expectedEnv: string | undefined): bool
 export async function getRevisionSession() {
   const jar = await cookies();
   return verifySessionToken(jar.get(REVISION_COOKIE)?.value, "user");
+}
+
+/** Sesión de solo ver (Armand): entra al catálogo, sin notas. */
+export async function getViewerSession() {
+  const jar = await cookies();
+  return verifySessionToken(jar.get(REVISION_COOKIE)?.value, "viewer");
 }
 
 export async function getAdminSession() {

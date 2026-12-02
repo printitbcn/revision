@@ -49,19 +49,25 @@ async function signBody(body: string): Promise<string> {
   return bytesToBase64Url(new Uint8Array(mac));
 }
 
-/** Misma cookie que lib/auth.ts: user|email|exp|hmac, firmada con REVISION_SESSION_SECRET. */
-async function userSessionOk(token: string | undefined): Promise<boolean> {
-  if (!token) return false;
+/**
+ * Misma cookie que lib/auth.ts: kind|email|exp|hmac, firmada con REVISION_SESSION_SECRET.
+ * kind "user" = revisor con notas; "viewer" = solo ver el catálogo.
+ */
+async function sessionKind(token: string | undefined): Promise<"user" | "viewer" | null> {
+  if (!token) return null;
   const parts = token.split("|");
-  if (parts.length !== 4) return false;
+  if (parts.length !== 4) return null;
   const [kind, email, expStr, sig] = parts;
-  if (kind !== "user") return false;
+  if (kind !== "user" && kind !== "viewer") return null;
   const expected = await signBody(`${kind}|${email}|${expStr}`);
-  if (!sameSignature(sig, expected)) return false;
+  if (!sameSignature(sig, expected)) return null;
   const exp = Number(expStr);
-  if (!Number.isFinite(exp) || Date.now() > exp) return false;
-  return true;
+  if (!Number.isFinite(exp) || Date.now() > exp) return null;
+  return kind;
 }
+
+/** Lo que una sesión de solo ver no puede abrir. */
+const VIEWER_BLOCKED = ["/notas", "/novedades", "/api/notes", "/api/updates"];
 
 function deny(request: NextRequest, clearCookie: boolean) {
   const { pathname, search } = request.nextUrl;
@@ -88,8 +94,16 @@ export async function middleware(request: NextRequest) {
   }
 
   const token = request.cookies.get(REVISION_COOKIE)?.value;
-  if (!(await userSessionOk(token))) {
+  const kind = await sessionKind(token);
+  if (!kind) {
     return deny(request, token !== undefined);
+  }
+
+  if (kind === "viewer" && VIEWER_BLOCKED.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Este acceso es solo para ver el catálogo." }, { status: 403 });
+    }
+    return NextResponse.redirect(new URL("/index.html", request.url));
   }
 
   // Rutas de la capa Next (notas / novedades / api) pasan normales.

@@ -20,6 +20,8 @@ export default function NotasAdminPage() {
   const [estado, setEstado] = useState("");
   const [pagina, setPagina] = useState("");
   const [orphanOnly, setOrphanOnly] = useState(false);
+  // Las notas de cada revisor van por separado; nunca se listan juntas.
+  const [revisor, setRevisor] = useState<string>(REVISORES[0].id);
 
   async function login(e: FormEvent) {
     e.preventDefault();
@@ -39,6 +41,7 @@ export default function NotasAdminPage() {
 
   async function load() {
     const qs = new URLSearchParams();
+    qs.set("revisor", revisor);
     if (estado) qs.set("estado", estado);
     if (pagina) qs.set("pagina", pagina);
     if (orphanOnly) qs.set("orphan", "1");
@@ -54,7 +57,7 @@ export default function NotasAdminPage() {
   useEffect(() => {
     if (authed) load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authed, estado, pagina, orphanOnly]);
+  }, [authed, estado, pagina, orphanOnly, revisor]);
 
   const pages = useMemo(
     () => Array.from(new Set(notes.map((n) => n.pagina))).sort(),
@@ -80,7 +83,8 @@ export default function NotasAdminPage() {
     });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `notas-revision-${new Date().toISOString().slice(0, 10)}.csv`;
+    const who = REVISORES.find((r) => r.id === revisor)?.label.toLowerCase() || "revision";
+    a.download = `notas-${who}-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
   }
 
@@ -111,13 +115,33 @@ export default function NotasAdminPage() {
     <main style={{ ...wrap, alignItems: "stretch" }}>
       <div style={{ width: "min(1100px, 100%)", margin: "0 auto", padding: 24 }}>
         <header style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-          <h1 style={{ margin: 0, flex: 1 }}>Notas de revisión</h1>
+          <h1 style={{ margin: 0, flex: 1 }}>
+            Notas de {REVISORES.find((r) => r.id === revisor)?.label}
+          </h1>
           <a href="/novedades">Novedades</a>
           <a href="/index.html">Catálogo</a>
           <button type="button" onClick={exportCsv} style={btn}>
             Exportar CSV
           </button>
         </header>
+
+        <div role="tablist" aria-label="Revisor" style={{ display: "flex", gap: 8, marginTop: 16 }}>
+          {REVISORES.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              role="tab"
+              aria-selected={revisor === r.id}
+              onClick={() => {
+                setPagina("");
+                setRevisor(r.id);
+              }}
+              style={revisor === r.id ? btn : { ...btn, background: "#fff", color: "#111" }}
+            >
+              Notas de {r.label}
+            </button>
+          ))}
+        </div>
 
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "16px 0" }}>
           <select value={estado} onChange={(e) => setEstado(e.target.value)} style={input}>
@@ -180,6 +204,11 @@ export default function NotasAdminPage() {
     </main>
   );
 }
+
+const REVISORES = [
+  { id: "reche@printitbcn.com", label: "Nuri" },
+  { id: "roberto.ferrero@printitbcn.com", label: "Roberto" },
+];
 
 const wrap: React.CSSProperties = {
   minHeight: "100dvh",

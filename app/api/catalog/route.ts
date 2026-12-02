@@ -1,6 +1,7 @@
 import { closeSync, createReadStream, openSync, readSync, statSync } from "fs";
 import { Readable } from "stream";
 import { NextRequest, NextResponse } from "next/server";
+import { REVISION_COOKIE, verifySessionToken } from "@/lib/auth";
 import {
   injectRevisionLayer,
   mimeFor,
@@ -112,10 +113,12 @@ function mediaResponse(request: NextRequest, hit: FileHit): NextResponse {
   });
 }
 
-function htmlResponse(filePath: string): NextResponse {
+function htmlResponse(filePath: string, withNotes: boolean): NextResponse {
   const buf = readCatalogFile(filePath);
   if (!buf) return new NextResponse("Not found", { status: 404 });
-  const html = injectRevisionLayer(buf.toString("utf8"));
+  // Solo los revisores ven la capa de notas. La sesión de solo ver recibe el catálogo tal cual.
+  const raw = buf.toString("utf8");
+  const html = withNotes ? injectRevisionLayer(raw) : raw;
   return new NextResponse(html, {
     status: 200,
     headers: {
@@ -130,7 +133,10 @@ export async function GET(request: NextRequest) {
   const urlPath = request.headers.get("x-catalog-path") || request.nextUrl.searchParams.get("path") || "/";
   const hit = resolveFile(urlPath);
   if (!hit) return new NextResponse("Not found", { status: 404 });
-  if (hit.type.startsWith("text/html")) return htmlResponse(hit.filePath);
+  if (hit.type.startsWith("text/html")) {
+    const reviewer = verifySessionToken(request.cookies.get(REVISION_COOKIE)?.value, "user");
+    return htmlResponse(hit.filePath, reviewer.ok);
+  }
   return mediaResponse(request, hit);
 }
 

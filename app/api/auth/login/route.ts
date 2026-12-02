@@ -1,32 +1,29 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  REVISION_COOKIE,
-  REVISION_USER,
-  createSessionToken,
-  passwordOk,
-  sessionCookieOptions,
-} from "@/lib/auth";
+import { REVISION_COOKIE, createSessionToken, sessionCookieOptions } from "@/lib/auth";
+import { authenticate, normalizeLogin, ACCOUNTS } from "@/lib/users";
 
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => ({}));
-  const email = String(body.email || "").trim().toLowerCase();
+  const login = String(body.email || body.usuario || "");
   const password = String(body.password || "");
 
-  if (email !== REVISION_USER.toLowerCase()) {
+  if (!ACCOUNTS.some((a) => a.login === normalizeLogin(login))) {
     return NextResponse.json(
-      { error: "Este acceso es para la revisión del catálogo." },
+      { error: "Ese usuario no tiene acceso a la revisión del catálogo." },
       { status: 401 }
     );
   }
-  if (!passwordOk(password, process.env.REVISION_PASSWORD)) {
+  const account = authenticate(login, password);
+  if (!account) {
     return NextResponse.json(
       { error: "La contraseña no coincide. Revísala e inténtalo de nuevo." },
       { status: 401 }
     );
   }
 
-  const token = createSessionToken("user", REVISION_USER);
-  const res = NextResponse.json({ ok: true });
+  const kind = account.role === "viewer" ? "viewer" : "user";
+  const token = createSessionToken(kind, account.id);
+  const res = NextResponse.json({ ok: true, role: account.role });
   res.cookies.set(REVISION_COOKIE, token, sessionCookieOptions());
   return res;
 }

@@ -1,7 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminSession, getRevisionSession, REVISION_USER } from "@/lib/auth";
+import { getAdminSession, getRevisionSession } from "@/lib/auth";
 import { listCatalogHtmlPages } from "@/lib/catalog";
-import { DbConfigError, deleteNote, insertNote, listNotes, publicDbError, updateNote } from "@/lib/store";
+import {
+  DbConfigError,
+  deleteNote,
+  getNote,
+  insertNote,
+  listNotes,
+  publicDbError,
+  updateNote,
+} from "@/lib/store";
+import { accountById, NURI_EMAIL, noteInScope, noteScopeFor } from "@/lib/users";
 import type { AnotacionEstado } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -18,9 +27,24 @@ export async function GET(request: NextRequest) {
   const estado = sp.get("estado");
   const orphan = sp.get("orphan") === "1";
 
+  // Cada revisor ve solo sus notas. /notas (admin) elige de quién con ?revisor=.
+  const revisor = sp.get("revisor");
+  let owner: string;
+  if (admin.ok && revisor) {
+    const account = accountById(revisor);
+    if (!account || account.role !== "reviewer") {
+      return NextResponse.json({ error: "Ese revisor no existe" }, { status: 400 });
+    }
+    owner = account.id;
+  } else if (user.ok) {
+    owner = user.email;
+  } else {
+    owner = NURI_EMAIL;
+  }
+
   let rows;
   try {
-    rows = await listNotes({ pagina, estado });
+    rows = await listNotes({ pagina, estado, scope: noteScopeFor(owner) });
   } catch (error) {
     const status = error instanceof DbConfigError ? 503 : 500;
     return NextResponse.json({ error: publicDbError(error) }, { status });
@@ -50,7 +74,8 @@ export async function POST(request: NextRequest) {
     posicion_x: body.posicion_x != null ? Number(body.posicion_x) : null,
     posicion_y: body.posicion_y != null ? Number(body.posicion_y) : null,
     texto,
-    autor: String(body.autor || user.email || REVISION_USER),
+    // El autor sale siempre de la sesión: así las notas de cada revisor no se mezclan.
+    autor: user.email,
     captura_url: body.captura_url ? String(body.captura_url) : null,
   };
 
@@ -84,6 +109,11 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: "Ese estado no es válido" }, { status: 400 });
   }
 
+  if (!admin.ok && user.ok) {
+    const forbidden = await notOwnNote(id, user.email);
+    if (forbidden) return forbidden;
+  }
+
   try {
     const note = await updateNote(id, { texto, estado });
     if (!note) return NextResponse.json({ error: "No encontramos esa nota" }, { status: 404 });
@@ -106,10 +136,28 @@ export async function DELETE(request: NextRequest) {
   }
   const id = String(request.nextUrl.searchParams.get("id") || "");
   if (!id) return NextResponse.json({ error: "Falta la nota" }, { status: 400 });
+  if (!admin.ok && user.ok) {
+    const forbidden = await notOwnNote(id, user.email);
+    if (forbidden) return forbidden;
+  }
   try {
     const removed = await deleteNote(id);
     if (!removed) return NextResponse.json({ error: "No encontramos esa nota" }, { status: 404 });
     return NextResponse.json({ ok: true });
+  } catch (error) {
+    const status = error instanceof DbConfigError ? 503 : 500;
+    return NextResponse.json({ error: publicDbError(error) }, { status });
+  }
+}
+
+/** Un revisor solo puede cambiar o borrar sus propias notas. */
+async function notOwnNote(id: string, reviewer: string): Promise<NextResponse | null> {
+  try {
+    const note = await getNote(id);
+    if (!note || !noteInScope(note.autor, noteScopeFor(reviewer))) {
+      return NextResponse.json({ error: "No encontramos esa nota" }, { status: 404 });
+    }
+    return null;
   } catch (error) {
     const status = error instanceof DbConfigError ? 503 : 500;
     return NextResponse.json({ error: publicDbError(error) }, { status });

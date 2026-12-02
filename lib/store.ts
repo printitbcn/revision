@@ -1,6 +1,7 @@
 import { dbQuery } from "@/lib/db";
 import { resolvePostgresConnection } from "@/lib/env";
 import { ensureDatabase } from "@/lib/ensure-db";
+import type { NoteScope } from "@/lib/users";
 import {
   getServiceSupabase,
   publicDbError,
@@ -47,11 +48,21 @@ async function ready(): Promise<"postgres" | "supabase"> {
 export async function listNotes(filter: {
   pagina?: string | null;
   estado?: string | null;
+  scope?: NoteScope;
 }): Promise<Anotacion[]> {
   const mode = await ready();
+  const scope = filter.scope || {};
   if (mode === "postgres") {
     const where: string[] = [];
     const params: unknown[] = [];
+    if (scope.autorIs) {
+      params.push(scope.autorIs);
+      where.push(`autor = $${params.length}`);
+    }
+    if (scope.autorNotIn && scope.autorNotIn.length) {
+      params.push(scope.autorNotIn);
+      where.push(`not (autor = any($${params.length}::text[]))`);
+    }
     if (filter.pagina) {
       params.push(filter.pagina);
       where.push(`pagina = $${params.length}`);
@@ -71,9 +82,25 @@ export async function listNotes(filter: {
   let query = sb.from("anotaciones").select("*").order("created_at", { ascending: false });
   if (filter.pagina) query = query.eq("pagina", filter.pagina);
   if (filter.estado) query = query.eq("estado", filter.estado);
+  if (scope.autorIs) query = query.eq("autor", scope.autorIs);
+  if (scope.autorNotIn && scope.autorNotIn.length) {
+    query = query.not("autor", "in", `(${scope.autorNotIn.map((a) => `"${a}"`).join(",")})`);
+  }
   const { data, error } = await query;
   if (error) throw new Error(error.message);
   return (data || []) as Anotacion[];
+}
+
+export async function getNote(id: string): Promise<Anotacion | null> {
+  const mode = await ready();
+  if (mode === "postgres") {
+    const rows = await dbQuery<Anotacion>(`select * from public.anotaciones where id = $1`, [id]);
+    return rows[0] ? serialize(rows[0]) : null;
+  }
+  const sb = getServiceSupabase();
+  const { data, error } = await sb.from("anotaciones").select("*").eq("id", id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as Anotacion | null) ?? null;
 }
 
 export async function insertNote(note: NewNote): Promise<Anotacion> {
