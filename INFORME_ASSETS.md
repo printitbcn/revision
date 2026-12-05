@@ -1,7 +1,7 @@
 # INFORME_ASSETS — catálogo revisión
 
-- **Fuente:** `https://github.com/printitbcn/cat-logo-2026-.git` rama `redesign-home` @ `4e3b304`
-- **Copiados:** 172 archivos
+- **Fuente:** `https://github.com/printitbcn/cat-logo-2026-.git` rama `redesign-home` @ `c276288`
+- **Copiados:** 194 archivos
 - **Carpetas excluidas:** revisar/, videos_1080p/, node_modules/, .git/, .cursor/
 
 ## Copiado
@@ -126,6 +126,10 @@
 - `media/fichas/lightbox-p120-a-dos-caras-base-metro.pdf`
 - `media/fichas/printit-aereo-circular-p35.pdf`
 - `media/fichas/printit-aereo-friso.pdf`
+- `media/home/lightbox-lancha.jpg`
+- `media/home/luminaria-disco.jpg`
+- `media/home/rigidos-degvid-12.png`
+- `media/home/viste-terracota-gris.jpg`
 - `media/perfiles/m1614.png`
 - `media/perfiles/p100.png`
 - `media/perfiles/p120.png`
@@ -133,6 +137,36 @@
 - `media/perfiles/p35.png`
 - `media/perfiles/p36.png`
 - `media/perfiles/p50.png`
+- `media/web/aplicaciones/aereos/AEREO SIN LUZ OK DEF.mp4`
+- `media/web/aplicaciones/aereos/CIRCULAR SIN LUZ PLACEMENTS PRINT IT.mp4`
+- `media/web/aplicaciones/aereos/CIRCULARES CON LUZ print it .mp4`
+- `media/web/aplicaciones/aereos/CUBOS PLACEMENTS PRINT IT.mp4`
+- `media/web/aplicaciones/aereos/FRISO tecnico PRINT IT .mp4`
+- `media/web/aplicaciones/aereos/FRISOS CON Y SIN LUZ .mp4`
+- `media/web/aplicaciones/aereos/TECNICO AEREO P36 M1614.mp4`
+- `media/web/aplicaciones/lightbox/DYNAIMC WHITE PLACEMENTS PRINT IT.mp4`
+- `media/web/aplicaciones/lightbox/LUXPANEL TECNICO DEF CORTADO.mp4`
+- `media/web/aplicaciones/lightbox/PIXEL LED PLACEMENTS DEF.mp4`
+- `media/web/aplicaciones/lightbox/lightbox PIXEL LED TECNICO.mp4`
+- `media/web/aplicaciones/lightbox/lightbox a pared p50 s12.mp4`
+- `media/web/aplicaciones/lightbox/lightbox-tecnico-doble-cara.mp4`
+- `media/web/aplicaciones/lightbox/lightboxes-doble-cara-corregido-def.mp4`
+- `media/web/aplicaciones/lightbox/p50-placements-update.mp4`
+- `media/web/aplicaciones/lightbox/tecnico-lightbox-a-pared-p100.mp4`
+- `media/web/aplicaciones/luminarias/DYNAMIC RGBw/Dynamic RGB PRINT IT placements .mp4`
+- `media/web/aplicaciones/luminarias/DYNAMIC RGBw/TECNIC DYNAMIC RGBw Tira led PRINT IT.mp4`
+- `media/web/aplicaciones/luminarias/LUMINARIA ON OFF S12 DEF TECNICO .mp4`
+- `media/web/aplicaciones/luminarias/LUXPANEL DEF PLACEMENTS.mp4`
+- `media/web/aplicaciones/luminarias/TUNABLE RECTIFIED PLACEMENTS 916.mp4`
+- `media/web/aplicaciones/luminarias/dimmer-def-def-def.mp4`
+- `media/web/aplicaciones/luminarias/tunable-dedo-arreglo.mp4`
+- `media/web/aplicaciones/rigidos/Nyala rectificado presenta.mp4`
+- `media/web/aplicaciones/totems/totem dynamic white p120.mp4`
+- `media/web/aplicaciones/totems/totem sin lux TECNICO .mp4`
+- `media/web/aplicaciones/totems/totem-placements.mp4`
+- `media/web/aplicaciones/vestimos/viste tu espacio PRINT IT.mp4`
+- `media/web/aplicaciones/vestimos/voile-tecnico-def-def.mp4`
+- `media/web/aplicaciones/vestimos/voile-top.mp4`
 - `product-banners-y-circulares.html`
 - `product-barniz-drop-gloss.html`
 - `product-barniz-semi-mate.html`
@@ -161,18 +195,6 @@
 - `product-voile.html`
 - `projects.html`
 - `projects.js`
-- `public/icons/categorias/aereos-dark.png`
-- `public/icons/categorias/aereos-light.png`
-- `public/icons/categorias/lightbox-dark.png`
-- `public/icons/categorias/lightbox-light.png`
-- `public/icons/categorias/luminarias-dark.png`
-- `public/icons/categorias/luminarias-light.png`
-- `public/icons/categorias/rigidos-dark.png`
-- `public/icons/categorias/rigidos-light.png`
-- `public/icons/categorias/totems-dark.png`
-- `public/icons/categorias/totems-light.png`
-- `public/icons/categorias/viste-tu-espacio-dark.png`
-- `public/icons/categorias/viste-tu-espacio-light.png`
 - `scripts/dual-video-focus.js`
 - `sitemap/index.html`
 - `sitemap/sitemap.xml`
