@@ -1,6 +1,6 @@
 # INFORME_ASSETS — catálogo revisión
 
-- **Fuente:** `https://github.com/printitbcn/cat-logo-2026-.git` rama `redesign-home` @ `c276288`
+- **Fuente:** `https://github.com/printitbcn/cat-logo-2026-.git` rama `redesign-home` @ `530a440`
 - **Copiados:** 194 archivos
 - **Carpetas excluidas:** revisar/, videos_1080p/, node_modules/, .git/, .cursor/
 
