@@ -74,8 +74,8 @@ function printitPreferWebpPath(path) {
     /printit-brand-logo-oficial\.png$/i.test(path) ||
     /printit-brand-logo-full-black\.png$/i.test(path) ||
     /printit-luminarias-indice\.png$/i.test(path) ||
-    /printit-lightbox-miniatura\.webp$/i.test(path) || /printit-lightbox-miniatura\.png$/i.test(path) ||
-    /printit-viste-voile-miniatura\.webp$/i.test(path) || /printit-viste-voile-miniatura\.png$/i.test(path) ||
+    /printit-lightbox-miniatura\.png$/i.test(path) ||
+    /printit-viste-voile-miniatura\.png$/i.test(path) ||
     /rigidos-miniatura\.jpe?g$/i.test(path) ||
     /totems\/2\.jpe?g$/i.test(path) ||
     /printit-aereos-cubo-exterior\.jpe?g$/i.test(path) ||
@@ -118,14 +118,11 @@ function withPrintitMediaCache(url) {
   if (/printit-luminarias-dimmer-placements\.mp4$/i.test(file) || /Dimmer placements DEF \.mov$/i.test(path)) {
     return `${file}?v=20261210dimmerPl`;
   }
-  if (/printit-luminarias-tunable-white-tecnico\.mp4$/i.test(file) || /Luminaria tunable white S TW18\.mov$/i.test(path)) {
+  if (/printit-luminarias-tunable-white-tecnico\.mp4$/i.test(file) || /Luminaria tunable white S TW18\.mov$/i.test(path) || /luminaria Tecnico Tunable white \.mov$/i.test(path)) {
     return `${file}?v=20261210tw18`;
   }
-  if (/printit-luminarias-dynamic-rgbw-tecnico\.mp4$/i.test(file) || /Tecnico Dynamic RGB\.mov$/i.test(path)) {
+  if (/printit-luminarias-dynamic-rgbw-tecnico\.mp4$/i.test(file) || /Tecnico Dynamic RGB\.mov$/i.test(path) || /TECH DYNAMIC RGB\.mov$/i.test(path)) {
     return `${file}?v=20261210rgbTec`;
-  }
-  if (/printit-luminarias-dynamic-rgbw-tecnico\.mp4$/i.test(file) || /TECH DYNAMIC RGB\.mov$/i.test(path)) {
-    return `${file}?v=20261210techRgb`;
   }
   if (/printit-luminarias-custom-pixel\.mp4$/i.test(file) || /custOM PIXEL \.mov$/i.test(path)) {
     return `${file}?v=20261210customPx`;
@@ -141,14 +138,17 @@ function withPrintitMediaCache(url) {
   ) {
     return `${file}?v=20261214indiceFullFrame`;
   }
-  if (/printit-luminarias-tunable-white-tecnico\.mp4$/i.test(file) || /luminaria Tecnico Tunable white \.mov$/i.test(path)) {
-    return `${file}?v=20261210twTec`;
-  }
   if (/printit-luminarias-on-off-tecnico\.mp4$/i.test(file) || /Luminaria Tecnico On off- s12 \.mov$/i.test(path)) {
     return `${file}?v=20261210onoffTec`;
   }
-  if (/printit-luminarias-dynamic-rgbw-placements-alt\.mp4$/i.test(file) || /Luminaria placements Dynamic RGBW\.mov$/i.test(path)) {
-    return `${file}?v=20261210rgbPl`;
+  if (/printit-luminarias-dynamic-rgbw-accion\.mp4$/i.test(file) || /action-dynamic-rgbw\.mov$/i.test(path)) {
+    return `${file}?v=20261214rgbAccion`;
+  }
+  if (
+    /printit-luminarias-dynamic-rgbw-placements(-alt)?\.mp4$/i.test(file) ||
+    /Luminaria placements Dynamic RGBW\.mov$/i.test(path)
+  ) {
+    return `${file}?v=20261214rgbPl`;
   }
   if (/printit-aereos-cubo-tecnico\.mp4$/i.test(file) || /AEREO Cubo tecnico def\.mov$/i.test(path)) {
     return `${file}?v=20261210cuboTec`;
@@ -244,7 +244,7 @@ const PRINTIT_CATALOGUE_GALLERY_FIRST_PREVIEW = {
   'product-on-off.html': 'media/aplicaciones/luminarias/printit-luminarias-on-off-accion.mp4',
   'product-tunable-white.html': 'media/aplicaciones/luminarias/printit-luminarias-tunable-white-accion.mp4',
   'product-dali-casambi.html': 'media/web/aplicaciones/luminarias/printit-luminarias-dimmer-showcase.mp4',
-  'product-dynamic-rgbw.html': 'media/web/aplicaciones/luminarias/printit-luminarias-dynamic-rgbw-placements.mp4',
+  'product-dynamic-rgbw.html': 'media/web/aplicaciones/luminarias/printit-luminarias-dynamic-rgbw-accion.mp4',
   'product-custom.html': 'media/aplicaciones/luminarias/printit-luminarias-custom-led-dynamic.mp4',
   'product-luxpanel.html': 'media/web/aplicaciones/luminarias/printit-luminarias-luxpanel-placements.mp4',
   'product-lightbox-pared.html': 'media/web/aplicaciones/lightbox/printit-lightbox-p50-placements.mp4',
@@ -1393,29 +1393,22 @@ function openEmbeddedProduct(category, subcategory, event) {
 }
 
 const PRODUCT_PAGE_CATALOGUE_FILTER = {
-  'product-banners-y-circulares.html': 'aeris',
   'product-circulares-con-luz.html': 'aeris',
   'product-circulares-sin-luz.html': 'aeris',
-  'product-barniz-drop-gloss.html': 'rigids',
-  'product-barniz-semi-mate.html': 'rigids',
   'product-cubos.html': 'aeris',
   'product-custom.html': 'lluminaries',
   'product-dali-casambi.html': 'lluminaries',
   'product-dynamic-rgbw.html': 'lluminaries',
   'product-dynamic-white.html': 'totems',
-  'product-forrado-columnas.html': 'vesteix',
   'product-forrado-paredes.html': 'vesteix',
   'product-voile.html': 'vesteix',
   'product-frisos.html': 'aeris',
-  'product-impresion-uvi.html': 'rigids',
   'product-lightbox-doble-cara.html': 'totems',
   'product-lightbox-pared.html': 'lightbox',
   'product-lightbox-pared-cortinas-led.html': 'lightbox',
   'product-luxpanel.html': 'lightbox',
   'product-on-off.html': 'lluminaries',
   'product-pixel-led.html': 'lightbox',
-  'product-relieve-braille.html': 'rigids',
-  'product-relieve-cmyk.html': 'rigids',
   'product-rigidos.html': 'rigids',
   'product-sin-luz.html': 'totems',
   'product-tunable-white.html': 'lluminaries'
@@ -1508,7 +1501,7 @@ function filterCatalogue(category, btn) {
       .filter((el) => {
         if (el.dataset.category !== 'aeris') return false;
         const href = (el.querySelector('a[href^="product-"]') || {}).getAttribute?.('href') || '';
-        return /product-circulares-(con|sin)-luz\.html|product-banners-y-circulares\.html/.test(
+        return /product-circulares-(con|sin)-luz\.html/.test(
           href
         );
       })
