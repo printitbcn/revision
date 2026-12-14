@@ -46,22 +46,18 @@ body.is-home-page #page-home {
   padding-bottom: clamp(24px, 3vw, 40px);
 }
 
-/* ----- Imagen principal: marco lightbox + esquina cian ----- */
+/* ----- Vídeo de inicio: clip 9:16 centrado dentro del marco ampliado ----- */
 body.is-home-page .panel-left {
   background: transparent;
 }
 
 body.is-home-page .panel-left .image-showcase {
   position: relative;
-  /* Izquierda a 0,5 cm del marco; derecha 0,5 cm más estrecha */
-  width: calc(100% - (0.5cm - var(--home-frame-inner)) - 0.5cm);
-  max-width: none;
-  align-self: flex-start;
-  margin-left: calc(0.5cm - var(--home-frame-inner));
+  margin-block: auto;
   border: none;
   border-radius: 0;
   overflow: hidden;
-  background: transparent;
+  background: var(--bg-card);
   box-shadow: none;
 }
 
@@ -81,34 +77,19 @@ body.is-home-page .panel-left .image-showcase::after {
   pointer-events: none;
 }
 
-html[data-theme="light"] body.is-home-page .panel-left .image-showcase {
-  background: transparent;
-}
-
-/* El intro entra a tamaño, sin velo negro ni marco. */
-body.is-home-page .panel-left .image-showcase.home-showcase-ready,
-html[data-theme="light"] body.is-home-page .panel-left .image-showcase.home-showcase-ready {
-  animation: none;
-}
-
-body.is-home-page .image-showcase video#showcase-img {
+/* Welcome / intro: llena toda la caja del escaparate (sin bandas laterales). */
+body.is-home-page .panel-left .image-showcase > video#showcase-img,
+body.is-home-page .panel-left .image-showcase > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
   object-fit: cover;
   object-position: center center;
   background: transparent;
-  transform-origin: center center;
-}
-
-body.is-home-page .panel-left .image-showcase.home-showcase-ready video#showcase-img {
-  animation: homeIntroFill 1.4s var(--home-ease) both;
-}
-
-@keyframes homeIntroFill {
-  from {
-    transform: scale(1.06);
-  }
-  to {
-    transform: scale(1);
-  }
 }
 
 @keyframes homeShowcaseDarkOn {
@@ -499,7 +480,7 @@ body.is-home-page #page-home .home-cat-icon {
   object-position: center center;
   display: none;
   pointer-events: none;
-  transform: scale(0.92);
+  transform: none;
   transform-origin: center center;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
   will-change: transform;
@@ -525,12 +506,13 @@ body.is-home-page #page-home .home-cat-icon--for-light {
   display: none;
 }
 
-html[data-theme="light"] body.is-home-page #page-home .home-cat-icon--for-dark {
-  display: none;
+/* Swatch negro: el icono blanco se ve en ambos temas */
+html[data-theme="light"] body.is-home-page #page-home .home-pantone-swatch--black .home-cat-icon--for-dark {
+  display: block;
 }
 
 html[data-theme="light"] body.is-home-page #page-home .home-cat-icon--for-light {
-  display: block;
+  display: none;
 }
 
 /* Thumb oculto para app.js (filtro catálogo) — sin salto visual */
@@ -665,15 +647,6 @@ body.is-home-page #page-home .mini-card.home-pantone.home-reveal.is-inview:activ
   }
 }
 
-@media (max-width: 767px) {
-  body.is-home-page .panel-left .image-showcase {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    align-self: stretch;
-  }
-}
-
 @media (max-width: 720px) {
   /* Las seis categorías se ven a la vez, en dos filas, como en el escritorio estrecho. */
   body.is-home-page #page-home .mini-cards.home-pantone-grid {
@@ -730,14 +703,6 @@ body.is-home-page #page-home .mini-card.home-pantone.home-reveal.is-inview:activ
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.is-home-page .panel-left .image-showcase.home-showcase-ready,
-  html[data-theme="light"] body.is-home-page .panel-left .image-showcase.home-showcase-ready {
-    animation: none !important;
-    filter: none !important;
-    clip-path: none !important;
-    opacity: 1 !important;
-  }
-
   body.is-home-page #page-home .home-reveal,
   body.is-home-page #page-home .home-reveal.is-inview {
     opacity: 1;

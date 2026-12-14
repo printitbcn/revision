@@ -11,13 +11,14 @@
     --border-hover: rgba(255, 255, 255, 0.15);
     --text: #ffffff;
     --text-secondary: rgba(255, 255, 255, 0.55);
-    --text-muted: rgba(255, 255, 255, 0.35);
+    --text-muted: rgba(255, 255, 255, 0.56);
     --accent: #00b4d8;
     --accent-soft: rgba(0, 180, 216, 0.15);
     --radius: 16px;
     --radius-sm: 10px;
     --radius-xs: 6px;
     --font: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    --app-vh: 100vh;
     --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --gap: 16px;
     --showcase-bg: #0a0a0c;
@@ -52,6 +53,10 @@
     --variant-img-bg: rgba(255, 255, 255, 0.02);
 }
 
+@supports (height: 100dvh) {
+    :root { --app-vh: 100dvh; }
+}
+
 html {
     color-scheme: dark;
 }
@@ -70,7 +75,7 @@ html[data-theme="light"] {
     --border-hover: rgba(17, 17, 17, 0.18);
     --text: #111111;
     --text-secondary: rgba(17, 17, 17, 0.68);
-    --text-muted: rgba(17, 17, 17, 0.45);
+    --text-muted: rgba(17, 17, 17, 0.64);
     --accent: #00b4d8;
     --accent-soft: rgba(0, 180, 216, 0.12);
     /* Marco escaparate: mismo negro que dark mode */
@@ -173,29 +178,24 @@ img {
 
 /* Marco abierto Print It (todas las páginas) + URL centrada en el pie */
 body.has-site-frame {
-    --home-frame-margin: clamp(16px, 2.2vw, 26px);
+    --home-frame-margin: clamp(8px, min(2.2vw, calc(var(--app-vh) * 0.06)), 26px);
     --home-frame-inner: clamp(14px, 1.6vw, 20px);
-    --home-frame-stroke: 0.25pt;
-    --home-frame-line: rgba(255, 255, 255, 0.92);
+    --home-frame-stroke: 1px;
+    --home-frame-line: rgba(255, 255, 255, 0.55);
     --home-frame-right-length: 72%;
-    --home-frame-right-ratio: 0.72;
     --home-frame-dot-size: 6px;
     --home-frame-dot-gap: 5px;
-    --site-frame-url-gap: 0.5cm;
-    --site-frame-inset-top: calc(
-        max(var(--home-frame-margin), env(safe-area-inset-top, 0px)) + var(--home-frame-inner)
-    );
-    --site-frame-inset-right: calc(
-        max(var(--home-frame-margin), env(safe-area-inset-right, 0px)) + var(--home-frame-inner)
-    );
-    --site-frame-inset-bottom: calc(
-        max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px)) + var(--home-frame-inner)
-    );
-    --site-frame-inset-left: calc(
-        max(var(--home-frame-margin), env(safe-area-inset-left, 0px)) + var(--home-frame-inner)
-    );
+    --site-frame-url-gap: clamp(4px, 3vw, 0.5cm);
+    --site-frame-edge-top: max(var(--home-frame-margin), env(safe-area-inset-top, 0px));
+    --site-frame-edge-right: max(var(--home-frame-margin), env(safe-area-inset-right, 0px));
+    --site-frame-edge-bottom: max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px));
+    --site-frame-edge-left: max(var(--home-frame-margin), env(safe-area-inset-left, 0px));
+    --site-frame-inset-top: calc(var(--site-frame-edge-top) + var(--home-frame-inner));
+    --site-frame-inset-right: calc(var(--site-frame-edge-right) + var(--home-frame-inner));
+    --site-frame-inset-bottom: calc(var(--site-frame-edge-bottom) + var(--home-frame-inner));
+    --site-frame-inset-left: calc(var(--site-frame-edge-left) + var(--home-frame-inner));
     --site-frame-content-height: calc(
-        100dvh - var(--site-frame-inset-top) - var(--site-frame-inset-bottom)
+        var(--app-vh) / var(--pi-rz, 1) - var(--site-frame-inset-top) - var(--site-frame-inset-bottom)
     );
     overflow-x: clip;
     background: var(--bg);
@@ -209,6 +209,7 @@ body.has-site-frame .app {
         var(--site-frame-inset-bottom)
         var(--site-frame-inset-left);
     box-sizing: border-box;
+    min-height: calc(var(--app-vh) / var(--pi-rz, 1));
     max-width: 100%;
     min-width: 0;
     overflow-x: clip;
@@ -234,86 +235,58 @@ body.has-site-frame .panel-right {
 }
 
 [data-theme="light"] body.has-site-frame {
-    --home-frame-line: rgba(20, 21, 26, 0.62);
+    --home-frame-line: rgba(20, 21, 26, 0.48);
     background: var(--bg);
 }
 
-/* Marco fijo: arriba + izquierda completos, derecha parcial + punto cyan.
-   La línea inferior la dibuja .site-frame-bottom (hasta 0,5 cm de la URL). */
-body.has-site-frame::before {
-    content: '';
+/* Todas las piezas comparten la misma geometría fija, independiente del scroll. */
+.site-frame {
     position: fixed;
     inset:
-        max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
-        max(var(--home-frame-margin), env(safe-area-inset-right, 0px))
-        max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px))
-        max(var(--home-frame-margin), env(safe-area-inset-left, 0px));
+        var(--site-frame-edge-top)
+        var(--site-frame-edge-right)
+        var(--site-frame-edge-bottom)
+        var(--site-frame-edge-left);
+    border-top: var(--home-frame-stroke) solid var(--home-frame-line);
+    border-left: var(--home-frame-stroke) solid var(--home-frame-line);
     z-index: 200;
     pointer-events: none;
-    border: none;
-    box-sizing: border-box;
-    background:
-        linear-gradient(var(--home-frame-line), var(--home-frame-line)) top left / 100% var(--home-frame-stroke) no-repeat,
-        linear-gradient(var(--home-frame-line), var(--home-frame-line)) top left / var(--home-frame-stroke) 100% no-repeat,
-        linear-gradient(var(--home-frame-line), var(--home-frame-line))
-            calc(100% - var(--home-frame-stroke)) top / var(--home-frame-stroke) var(--home-frame-right-length) no-repeat;
 }
 
-/* Punto cyan debajo del final de la línea derecha (como en el logo) */
-body.has-site-frame::after {
+.site-frame::before {
     content: '';
-    display: block;
-    position: fixed;
-    right: calc(
-        max(var(--home-frame-margin), env(safe-area-inset-right, 0px))
-        + (var(--home-frame-stroke) / 2)
-        - (var(--home-frame-dot-size) / 2)
-    );
-    top: calc(
-        max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
-        + (100dvh
-            - max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
-            - max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px)))
-          * var(--home-frame-right-ratio)
-        + var(--home-frame-dot-gap)
-    );
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: var(--home-frame-right-length);
+    border-right: var(--home-frame-stroke) solid var(--home-frame-line);
+}
+
+.site-frame::after {
+    content: '';
+    position: absolute;
+    top: min(calc(var(--home-frame-right-length) + var(--home-frame-dot-gap)), calc(100% - var(--home-frame-dot-size)));
+    right: calc((var(--home-frame-stroke) - var(--home-frame-dot-size)) / 2);
     width: var(--home-frame-dot-size);
     height: var(--home-frame-dot-size);
     border-radius: 1px;
     background: var(--accent);
-    transform: none;
-    z-index: 201;
-    pointer-events: none;
 }
 
-/* Pie del marco: línea izquierda → 0,5 cm → www.printitbcn.com centrado */
+/* Pie abierto: la línea izquierda termina antes de la URL centrada. */
 .site-frame-bottom {
-    position: fixed;
-    left: max(var(--home-frame-margin), env(safe-area-inset-left, 0px));
-    right: max(var(--home-frame-margin), env(safe-area-inset-right, 0px));
-    bottom: max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px));
-    z-index: 202;
+    position: absolute;
+    inset: auto 0 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    column-gap: var(--site-frame-url-gap, 0.5cm);
+    grid-template-columns: minmax(1px, 1fr) minmax(0, max-content) minmax(1px, 1fr);
+    column-gap: var(--site-frame-url-gap);
     align-items: center;
-    pointer-events: none;
     transform: translateY(50%);
-    box-sizing: border-box;
 }
 
 .site-frame-bottom-line {
     grid-column: 1;
-    align-self: center;
-    justify-self: stretch;
-    width: 100%;
-    height: 1px;
-    border: 0;
-    background: var(--home-frame-line);
-    /* Los bordes CSS redondean 0,25pt → 1px; scaleY fuerza el trazo real */
-    transform: scaleY(calc(0.25pt / 1px));
-    transform-origin: center;
-    box-sizing: border-box;
+    border-top: var(--home-frame-stroke) solid var(--home-frame-line);
 }
 
 .site-frame-url {
@@ -323,7 +296,8 @@ body.has-site-frame::after {
     font-weight: 400;
     letter-spacing: 0.14em;
     line-height: 1;
-    white-space: nowrap;
+    text-align: center;
+    overflow-wrap: anywhere;
     color: color-mix(in srgb, var(--text) 72%, transparent);
     text-decoration: none;
     transition: color 0.2s ease;
@@ -337,11 +311,15 @@ body.has-site-frame::after {
     color: color-mix(in srgb, var(--text) 68%, transparent);
 }
 
+@media (forced-colors: active) {
+    .site-frame::after { border: 1px solid LinkText; }
+}
+
 body.is-home-page .app {
     position: relative;
     margin: 0;
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: var(--app-vh);
     gap: clamp(14px, 1.8vw, 24px);
     border: none;
     border-radius: 0;
@@ -371,12 +349,7 @@ body.is-home-page .panel-right {
     flex-direction: column;
     flex: 1;
     min-height: 0;
-    max-height: calc(
-        100dvh
-        - max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
-        - max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px))
-        - (var(--home-frame-inner) * 2)
-    );
+    max-height: var(--site-frame-content-height);
 }
 
 body.is-home-page #page-home {
@@ -395,13 +368,7 @@ body.is-home-page #page-home.active {
 
 body.is-home-page .panel-left {
     top: 0;
-    height: calc(
-        100dvh
-        - max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
-        - max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px))
-        - (var(--home-frame-inner) * 2)
-        - clamp(14px, 1.8vw, 24px)
-    );
+    height: calc(var(--site-frame-content-height) - clamp(14px, 1.8vw, 24px));
 }
 
 body.is-home-page .image-showcase {
@@ -417,6 +384,7 @@ body.is-home-page .image-showcase::after {
     position: sticky;
     top: var(--gap);
     height: calc(100vh - var(--gap) * 2);
+    min-height: 0;
     border-radius: var(--radius);
     overflow: hidden;
     display: flex;
@@ -453,6 +421,8 @@ body.is-home-page .image-showcase::after {
     margin: auto;
     object-fit: contain;
     object-position: center center;
+    image-rendering: auto;
+    image-rendering: high-quality;
 }
 
 .image-showcase img#showcase-img.showcase-img--svg {
@@ -464,13 +434,55 @@ body.is-home-page .image-showcase::after {
     border-radius: var(--radius-sm);
 }
 
-/* Catálogo: los vídeos en vivo llenan el panel, sin bandas ni fotos. */
-body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-video--catalogue-cover {
+/* Inicio y Aplicaciones: marco más ancho, limitado al panel izquierdo. */
+body:is(.is-home-page, .is-catalogue-page, :has(#page-catalogue.active)) .panel-left {
+    container-type: size;
+}
+
+body:is(.is-home-page, .is-catalogue-page, :has(#page-catalogue.active)) .image-showcase {
+    --showcase-portrait-width: min(100cqw, 56.25cqh);
+    --showcase-frame-extension: calc(10cm / var(--pi-rz, 1));
+    flex: none;
+    align-self: center;
+    width: min(100%, calc(var(--showcase-portrait-width) + var(--showcase-frame-extension)));
+    height: calc(var(--showcase-portrait-width) * 16 / 9);
+}
+
+body:is(.is-catalogue-page, :has(#page-catalogue.active)) .image-showcase {
+    background: #000;
+}
+
+/* Índices de Aplicaciones: llenan el marco completo a máxima nitidez. */
+body:is(.is-catalogue-page, :has(#page-catalogue.active)) .image-showcase > img,
+body:is(.is-catalogue-page, :has(#page-catalogue.active)) .image-showcase img#showcase-img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
     object-fit: cover;
     object-position: center center;
-    background: #000;
+    filter: none;
+    z-index: 0;
+    image-rendering: auto;
+    image-rendering: high-quality;
+    /* No aplicar a la foto la ampliación automática de la interfaz para TV. */
+    zoom: calc(1 / var(--pi-rz, 1));
+}
+
+.catalogue-still-lights {
+    display: none;
+}
+
+body:has(#page-catalogue.active) .selected-label, body.is-catalogue-page .selected-label{
+    z-index: 3;
+}
+
+body:has(#page-catalogue.active) .carousel-controls, body.is-catalogue-page .carousel-controls,
+body:has(#page-catalogue.active) .carousel-dots, body.is-catalogue-page .carousel-dots{
+    display: none;
 }
 
 /* Escaparate (vídeo): llena el panel izquierdo; el recorte lo marca object-fit */
@@ -485,7 +497,7 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     margin: auto;
     object-fit: contain;
     object-position: center center;
-    transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
     background: transparent;
 }
 
@@ -530,6 +542,81 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     background: #000;
 }
 
+/* Producto: cuadro de vídeo 9:16 fijo a la izquierda (panel visible ≥768px) */
+@media (min-width: 768px) {
+    body:has(#page-product.active),
+    body.is-product-page {
+        overflow-x: clip;
+        overflow-y: hidden;
+        height: 100vh;
+    }
+
+    body:has(#page-product.active) .app,
+    body.is-product-page .app {
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+        align-items: stretch;
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    body:has(#page-product.active) .panel-left,
+    body.is-product-page .panel-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        align-self: stretch;
+        height: auto;
+        max-height: none;
+        min-height: 0;
+    }
+
+    body:has(#page-product.active) .panel-right,
+    body.is-product-page .panel-right {
+        align-self: stretch;
+        height: auto;
+        max-height: none;
+        min-height: 0;
+        overflow-x: clip;
+        overflow-y: auto;
+    }
+
+    body:has(#page-product.active) .panel-left .image-showcase,
+    body.is-product-page .panel-left .image-showcase {
+        --showcase-pad-x: 1cm;
+        --showcase-h: var(--site-frame-content-height, calc(var(--app-vh) - var(--gap) * 2));
+        flex: 0 1 auto;
+        align-self: center;
+        width: min(100%, calc(var(--showcase-h) * 9 / 16 + (var(--showcase-pad-x) * 2)));
+        height: min(100%, var(--showcase-h));
+        max-width: 100%;
+        max-height: 100%;
+        aspect-ratio: auto;
+    }
+
+    body:has(#page-product.active) .panel-left .image-showcase video,
+    body:has(#page-product.active) .panel-left .image-showcase video#showcase-img,
+    body:has(#page-product.active) .panel-left .image-showcase video.gallery-video,
+    body:has(#page-product.active) .panel-left .image-showcase img#showcase-img,
+    body.is-product-page .panel-left .image-showcase video,
+    body.is-product-page .panel-left .image-showcase video#showcase-img,
+    body.is-product-page .panel-left .image-showcase video.gallery-video,
+    body.is-product-page .panel-left .image-showcase img#showcase-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        aspect-ratio: auto;
+        object-fit: cover;
+        object-position: center center;
+        background: #0a0a0a;
+    }
+}
+
 .image-showcase .image-label {
     position: absolute;
     bottom: 20px;
@@ -537,6 +624,7 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     font-size: 13px;
     color: var(--text-secondary);
     background: rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     padding: 6px 14px;
     border-radius: 100px;
@@ -548,6 +636,7 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     top: 50%;
     left: 0;
     right: 0;
+    z-index: 4;
     transform: translateY(-50%);
     display: flex;
     justify-content: space-between;
@@ -555,11 +644,44 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     pointer-events: none;
 }
 
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 100000;
+    padding: 8px 14px;
+    background: var(--bg-elevated);
+    color: var(--text);
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-xs);
+    font: 600 13px/1.2 var(--font);
+    text-decoration: none;
+    transform: translateY(-160%);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .carousel-btn {
     width: 40px;
     height: 40px;
     border-radius: 50%;
     background: var(--carousel-btn-bg);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border: 1px solid var(--carousel-btn-border);
     display: flex;
@@ -571,8 +693,14 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     opacity: 0;
 }
 
-.image-showcase:hover .carousel-btn {
+.image-showcase:hover .carousel-btn,
+.carousel-btn:focus,
+.carousel-btn:focus-visible {
     opacity: 1;
+}
+.carousel-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .carousel-btn:hover {
@@ -583,6 +711,7 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     position: absolute;
     bottom: 20px;
     left: 50%;
+    z-index: 4;
     transform: translateX(-50%);
     display: flex;
     gap: 8px;
@@ -653,6 +782,7 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     flex-direction: column;
     gap: var(--gap);
     overflow-y: auto;
+    min-height: 0;
     max-height: calc(100vh - var(--gap) * 2);
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -701,6 +831,7 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     height: 77px;
     width: auto;
     max-width: 355px;
+    aspect-ratio: 2271 / 1472;
     object-fit: contain;
     display: block;
 }
@@ -937,6 +1068,7 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     height: clamp(104px, 13vw, 152px);
     width: auto;
     max-width: min(400px, 100%);
+    aspect-ratio: 2271 / 1472;
     object-fit: contain;
     display: block;
     filter: none;
@@ -1021,20 +1153,6 @@ body:has(#page-catalogue.active) .image-showcase video#showcase-img.showcase-vid
     color: var(--text-muted);
 }
 
-body.is-home-page .image-showcase::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, transparent 45%, rgba(0, 0, 0, 0.14) 100%);
-    transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-body.is-home-page .image-showcase:hover::before {
-    opacity: 0;
-}
-
 body.is-home-page .image-showcase img#showcase-img {
     width: 100%;
     height: 100%;
@@ -1049,13 +1167,16 @@ body.is-home-page .image-showcase:hover img#showcase-img {
 }
 
 /* Vídeo intro home: llena el panel, sin bandas negras */
-body.is-home-page .image-showcase video#showcase-img {
-    width: 100%;
-    height: 100%;
+body.is-home-page .image-showcase video#showcase-img,
+body.is-home-page .image-showcase video.gallery-video {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
     max-width: none;
     max-height: none;
     margin: 0;
-    object-fit: cover;
+    object-fit: cover !important;
     object-position: center center;
     filter: none;
     background: transparent;
@@ -1192,6 +1313,10 @@ body.is-home-page .carousel-dots {
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#page-home .pantone-chip-swatch img {
     filter: grayscale(1) brightness(0.74) contrast(1.06);
     transition:
         filter 0.75s cubic-bezier(0.4, 0, 0.2, 1),
@@ -1199,9 +1324,7 @@ body.is-home-page .carousel-dots {
 }
 
 #page-home .mini-card.pantone-chip:hover .pantone-chip-swatch img,
-#page-home .mini-card.pantone-chip:hover .pantone-chip-swatch video,
-#page-home .mini-card.pantone-chip:focus-within .pantone-chip-swatch img,
-#page-home .mini-card.pantone-chip:focus-within .pantone-chip-swatch video {
+#page-home .mini-card.pantone-chip:focus-within .pantone-chip-swatch img {
     filter: grayscale(0) brightness(1.03) contrast(1);
     transform: scale(1.035);
 }
@@ -1495,6 +1618,19 @@ body.is-home-page .carousel-dots {
     word-break: break-word;
 }
 
+.contact-page--architect .social-link[href^="mailto:"] {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 10px;
+}
+
+.contact-page--architect .social-link[href^="mailto:"] .contact-link-value {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    min-width: 0;
+    letter-spacing: -0.01em;
+}
+
 .contact-page--architect .social-link:hover {
     transform: none;
     background: transparent;
@@ -1624,13 +1760,13 @@ body.is-home-page .carousel-dots {
 }
 
 body.is-contact-page .app-office-contact-banner .social-link[href*="printitbcn.com"]:not([href^="mailto"]),
-body:has(#page-contact.active) .app-office-contact-banner .social-link[href*="printitbcn.com"]:not([href^="mailto"]) {
+body:has(#page-contact.active) .app-office-contact-banner .social-link[href*="printitbcn.com"]:not([href^="mailto"]), body.is-contact-page .app-office-contact-banner .social-link[href*="printitbcn.com"]:not([href^="mailto"]){
     display: none;
 }
 
 /* Office banner — same language on contact */
 body.is-contact-page .app-office-contact-banner,
-body:has(#page-contact.active) .app-office-contact-banner {
+body:has(#page-contact.active) .app-office-contact-banner, body.is-contact-page .app-office-contact-banner{
     background: transparent;
     border: none;
     border-top: 1px solid var(--contact-hairline, color-mix(in srgb, var(--text) 14%, transparent));
@@ -1641,25 +1777,25 @@ body:has(#page-contact.active) .app-office-contact-banner {
 }
 
 body.is-contact-page .app-office-contact-banner .office-contact-heading-icon,
-body:has(#page-contact.active) .app-office-contact-banner .office-contact-heading-icon {
+body:has(#page-contact.active) .app-office-contact-banner .office-contact-heading-icon, body.is-contact-page .app-office-contact-banner .office-contact-heading-icon{
     display: none;
 }
 
 body.is-contact-page .app-office-contact-banner .profile-header,
-body:has(#page-contact.active) .app-office-contact-banner .profile-header {
+body:has(#page-contact.active) .app-office-contact-banner .profile-header, body.is-contact-page .app-office-contact-banner .profile-header{
     display: block;
     margin-bottom: 20px;
 }
 
 body.is-contact-page .app-office-contact-banner .profile-name,
-body:has(#page-contact.active) .app-office-contact-banner .profile-name {
+body:has(#page-contact.active) .app-office-contact-banner .profile-name, body.is-contact-page .app-office-contact-banner .profile-name{
     font-size: clamp(1.2rem, 2vw, 1.45rem);
     font-weight: 400;
     letter-spacing: -0.02em;
 }
 
 body.is-contact-page .app-office-contact-banner .profile-role,
-body:has(#page-contact.active) .app-office-contact-banner .profile-role {
+body:has(#page-contact.active) .app-office-contact-banner .profile-role, body.is-contact-page .app-office-contact-banner .profile-role{
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.16em;
@@ -1669,12 +1805,12 @@ body:has(#page-contact.active) .app-office-contact-banner .profile-role {
 }
 
 body.is-contact-page .app-office-contact-banner .social-links,
-body:has(#page-contact.active) .app-office-contact-banner .social-links {
+body:has(#page-contact.active) .app-office-contact-banner .social-links, body.is-contact-page .app-office-contact-banner .social-links{
     border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
 }
 
 body.is-contact-page .app-office-contact-banner .social-link,
-body:has(#page-contact.active) .app-office-contact-banner .social-link {
+body:has(#page-contact.active) .app-office-contact-banner .social-link, body.is-contact-page .app-office-contact-banner .social-link{
     display: grid;
     grid-template-columns: minmax(72px, 0.22fr) 1fr;
     gap: 16px 20px;
@@ -1686,24 +1822,24 @@ body:has(#page-contact.active) .app-office-contact-banner .social-link {
 }
 
 body.is-contact-page .app-office-contact-banner .social-link .link-icon,
-body:has(#page-contact.active) .app-office-contact-banner .social-link .link-icon {
+body:has(#page-contact.active) .app-office-contact-banner .social-link .link-icon, body.is-contact-page .app-office-contact-banner .social-link .link-icon{
     display: none;
 }
 
 body.is-contact-page .app-office-contact-banner .social-link:hover,
-body:has(#page-contact.active) .app-office-contact-banner .social-link:hover {
+body:has(#page-contact.active) .app-office-contact-banner .social-link:hover, body.is-contact-page .app-office-contact-banner .social-link:hover{
     transform: none;
     background: transparent;
     padding-left: 6px;
 }
 
 body.is-contact-page .app-office-contact-banner .social-link:hover .contact-link-value,
-body:has(#page-contact.active) .app-office-contact-banner .social-link:hover .contact-link-value {
+body:has(#page-contact.active) .app-office-contact-banner .social-link:hover .contact-link-value, body.is-contact-page .app-office-contact-banner .social-link:hover .contact-link-value{
     color: var(--accent);
 }
 
 body.is-contact-page .app-office-contact-banner .contact-link-label,
-body:has(#page-contact.active) .app-office-contact-banner .contact-link-label {
+body:has(#page-contact.active) .app-office-contact-banner .contact-link-label, body.is-contact-page .app-office-contact-banner .contact-link-label{
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.14em;
@@ -1712,7 +1848,7 @@ body:has(#page-contact.active) .app-office-contact-banner .contact-link-label {
 }
 
 body.is-contact-page .app-office-contact-banner .contact-link-value,
-body:has(#page-contact.active) .app-office-contact-banner .contact-link-value {
+body:has(#page-contact.active) .app-office-contact-banner .contact-link-value, body.is-contact-page .app-office-contact-banner .contact-link-value{
     font-size: 13px;
     font-weight: 400;
     color: var(--text);
@@ -1732,19 +1868,19 @@ body .app-office-contact-banner.is-visible {
     display: block;
 }
 
-body:has(#page-contact.active) .app-office-contact-banner,
+body:has(#page-contact.active) .app-office-contact-banner, body.is-contact-page .app-office-contact-banner,
 body.is-contact-page .app-office-contact-banner {
     display: block;
 }
 
 @media (min-width: 901px) {
-    body:has(#page-contact.active) .app,
+    body:has(#page-contact.active) .app, body.is-contact-page .app,
     body.is-contact-page .app {
         grid-template-columns: minmax(240px, 32%) minmax(0, 1fr);
         align-items: stretch;
     }
 
-    body:has(#page-contact.active) .panel-right,
+    body:has(#page-contact.active) .panel-right, body.is-contact-page .panel-right,
     body.is-contact-page .panel-right {
         max-height: none;
         overflow-x: clip;
@@ -1754,7 +1890,7 @@ body.is-contact-page .app-office-contact-banner {
         max-width: 100%;
     }
 
-    body:has(#page-contact.active) .panel-left,
+    body:has(#page-contact.active) .panel-left, body.is-contact-page .panel-left,
     body.is-contact-page .panel-left {
         position: sticky;
         top: var(--site-frame-inset-top, var(--gap));
@@ -1768,7 +1904,7 @@ body.is-contact-page .app-office-contact-banner {
         margin-inline: auto;
     }
 
-    body:has(#page-contact.active) .panel-left #image-showcase,
+    body:has(#page-contact.active) .panel-left #image-showcase, body.is-contact-page .panel-left #image-showcase,
     body.is-contact-page .panel-left #image-showcase {
         width: 100%;
         height: 100%;
@@ -1779,8 +1915,8 @@ body.is-contact-page .app-office-contact-banner {
     }
 
     /* Contacto: media 9:16 (imagen ahora; listo para vídeo) */
-    body:has(#page-contact.active) #image-showcase img#showcase-img,
-    body:has(#page-contact.active) #image-showcase video#showcase-img,
+    body:has(#page-contact.active) #image-showcase img#showcase-img, body.is-contact-page #image-showcase img#showcase-img,
+    body:has(#page-contact.active) #image-showcase video#showcase-img, body.is-contact-page #image-showcase video#showcase-img,
     body.is-contact-page #image-showcase img#showcase-img,
     body.is-contact-page #image-showcase video#showcase-img {
         position: absolute;
@@ -1794,10 +1930,10 @@ body.is-contact-page .app-office-contact-banner {
         object-position: center center;
     }
 
-    body:has(#page-contact.active) #image-showcase .carousel-controls,
-    body:has(#page-contact.active) #image-showcase #prev-btn,
-    body:has(#page-contact.active) #image-showcase #next-btn,
-    body:has(#page-contact.active) #image-showcase #carousel-dots,
+    body:has(#page-contact.active) #image-showcase .carousel-controls, body.is-contact-page #image-showcase .carousel-controls,
+    body:has(#page-contact.active) #image-showcase #prev-btn, body.is-contact-page #image-showcase #prev-btn,
+    body:has(#page-contact.active) #image-showcase #next-btn, body.is-contact-page #image-showcase #next-btn,
+    body:has(#page-contact.active) #image-showcase #carousel-dots, body.is-contact-page #image-showcase #carousel-dots,
     body.is-contact-page #image-showcase .carousel-controls,
     body.is-contact-page #image-showcase #prev-btn,
     body.is-contact-page #image-showcase #next-btn,
@@ -1805,7 +1941,7 @@ body.is-contact-page .app-office-contact-banner {
         display: none !important;
     }
 
-    body:has(#page-contact.active) #page-contact,
+    body:has(#page-contact.active) #page-contact, body.is-contact-page #page-contact,
     body.is-contact-page #page-contact {
         min-height: calc(100vh - var(--gap) * 2);
         display: flex;
@@ -1819,17 +1955,19 @@ body.is-contact-page .app-office-contact-banner {
     }
 
     /* Contenido con margen; la web-bar ocupa todo el ancho del panel */
-    body:has(#page-contact.active) #page-contact > .top-nav,
-    body:has(#page-contact.active) #page-contact > .contact-page-logo,
-    body:has(#page-contact.active) #page-contact > .contact-intro,
-    body:has(#page-contact.active) #page-contact > .contact-team-grid,
-    body:has(#page-contact.active) #page-contact > .profile-card,
-    body:has(#page-contact.active) #page-contact > .footer-bar,
+    body:has(#page-contact.active) #page-contact > .top-nav, body.is-contact-page #page-contact > .top-nav,
+    body:has(#page-contact.active) #page-contact > .contact-page-logo, body.is-contact-page #page-contact > .contact-page-logo,
+    body:has(#page-contact.active) #page-contact > .contact-intro, body.is-contact-page #page-contact > .contact-intro,
+    body:has(#page-contact.active) #page-contact > .contact-team-grid, body.is-contact-page #page-contact > .contact-team-grid,
+    body:has(#page-contact.active) #page-contact > .profile-card, body.is-contact-page #page-contact > .profile-card,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner, body.is-contact-page #page-contact > .app-office-contact-banner,
+    body:has(#page-contact.active) #page-contact > .footer-bar, body.is-contact-page #page-contact > .footer-bar,
     body.is-contact-page #page-contact > .top-nav,
     body.is-contact-page #page-contact > .contact-page-logo,
     body.is-contact-page #page-contact > .contact-intro,
     body.is-contact-page #page-contact > .contact-team-grid,
     body.is-contact-page #page-contact > .profile-card,
+    body.is-contact-page #page-contact > .app-office-contact-banner,
     body.is-contact-page #page-contact > .footer-bar {
         margin-left: 10px;
         margin-right: 10px;
@@ -1837,7 +1975,7 @@ body.is-contact-page .app-office-contact-banner {
         max-width: calc(100% - 20px);
     }
 
-    body:has(#page-contact.active) .contact-team-grid,
+    body:has(#page-contact.active) .contact-team-grid, body.is-contact-page .contact-team-grid,
     body.is-contact-page .contact-team-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1848,8 +1986,8 @@ body.is-contact-page .app-office-contact-banner {
         padding-top: 8px;
     }
 
-    body:has(#page-contact.active) .contact-page--architect .profile-card,
-    body.is-contact-page .contact-page--architect .profile-card {
+    body:has(#page-contact.active) .contact-page--architect .profile-card:not(.app-office-contact-banner), body.is-contact-page .contact-page--architect .profile-card:not(.app-office-contact-banner),
+    body.is-contact-page .contact-page--architect .profile-card:not(.app-office-contact-banner) {
         padding: 0 0 0 28px;
         min-height: 0;
         border-top: none;
@@ -1857,13 +1995,38 @@ body.is-contact-page .app-office-contact-banner {
         height: 100%;
     }
 
-    body:has(#page-contact.active) .contact-page--architect .profile-card:first-child,
-    body.is-contact-page .contact-page--architect .profile-card:first-child {
+    body:has(#page-contact.active) .contact-page--architect .profile-card:not(.app-office-contact-banner):first-child, body.is-contact-page .contact-page--architect .profile-card:not(.app-office-contact-banner):first-child,
+    body.is-contact-page .contact-page--architect .profile-card:not(.app-office-contact-banner):first-child {
         border-left: none;
         padding-left: 0;
     }
 
-    body:has(#page-contact.active) .contact-web-bar,
+    body.is-contact-page .contact-team-grid .social-link,
+    body:has(#page-contact.active) .contact-team-grid .social-link,
+    body.is-contact-page .contact-team-grid .social-link {
+        grid-template-columns: max-content minmax(0, 1fr);
+        column-gap: 10px;
+    }
+
+    body.is-contact-page .contact-team-grid .social-link:hover,
+    body:has(#page-contact.active) .contact-team-grid .social-link:hover,
+    body.is-contact-page .contact-team-grid .social-link:hover {
+        padding-left: 0;
+    }
+
+    body.is-contact-page .contact-team-grid .contact-link-value,
+    body:has(#page-contact.active) .contact-team-grid .contact-link-value,
+    body.is-contact-page .contact-team-grid .contact-link-value {
+        display: block;
+        width: 100%;
+        text-align: right;
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
+        font-variant-numeric: tabular-nums;
+    }
+
+    body:has(#page-contact.active) .contact-web-bar, body.is-contact-page .contact-web-bar,
     body.is-contact-page .contact-web-bar {
         margin-top: 36px;
         margin-left: 0;
@@ -1876,54 +2039,151 @@ body.is-contact-page .app-office-contact-banner {
         flex-shrink: 0;
     }
 
-    body:has(#page-contact.active) #page-contact .footer-bar,
-    body.is-contact-page #page-contact .footer-bar {
+    body.is-contact-page #page-contact > .app-office-contact-banner,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner,
+    body.is-contact-page #page-contact > .app-office-contact-banner {
+        display: block;
+        flex: 0 0 auto;
+        grid-column: auto;
+        height: auto;
+        min-height: 0;
+        width: auto;
+        margin-top: 12px;
+        padding: 28px 0 8px;
+        border: none;
+        border-top: 1px solid var(--contact-hairline, color-mix(in srgb, var(--text) 14%, transparent));
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .profile-header,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .profile-header,
+    body.is-contact-page #page-contact > .app-office-contact-banner .profile-header {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        min-height: 0;
+        margin: 0 0 20px;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .profile-name,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .profile-name,
+    body.is-contact-page #page-contact > .app-office-contact-banner .profile-name {
+        margin-bottom: 0;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .profile-role,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .profile-role,
+    body.is-contact-page #page-contact > .app-office-contact-banner .profile-role {
+        margin-top: 0;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-links,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .social-links,
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-links {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 40px;
+        align-items: start;
+        margin-top: 0;
+        border-top: none;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .social-link,
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 8px;
+        min-width: 0;
+        min-height: 0;
+        padding: 0 0 0 28px;
+        border: none;
+        border-bottom: none;
+        border-left: 1px solid var(--contact-hairline, color-mix(in srgb, var(--text) 10%, transparent));
+        border-radius: 0;
+        background: transparent;
+        text-align: left;
+        color: inherit;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link:first-child,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .social-link:first-child,
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link:first-child {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link[href*="printitbcn.com"]:not([href^="mailto"]),
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .social-link[href*="printitbcn.com"]:not([href^="mailto"]),
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link[href*="printitbcn.com"]:not([href^="mailto"]) {
         display: none;
     }
 
-    body.is-contact-page .app-office-contact-banner .social-links,
-    body:has(#page-contact.active) .app-office-contact-banner .social-links {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 44px;
-    }
-
-    body.is-contact-page .app-office-contact-banner .social-link,
-    body:has(#page-contact.active) .app-office-contact-banner .social-link {
-        grid-template-columns: var(--contact-label-col, 92px) minmax(0, 1fr);
-        border-bottom: none;
-        border-left: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link:hover,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .social-link:hover,
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link:hover {
         padding-left: 28px;
+        background: transparent;
     }
 
-    body.is-contact-page .app-office-contact-banner .social-link:first-child,
-    body:has(#page-contact.active) .app-office-contact-banner .social-link:first-child {
-        border-left: none;
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link:first-child:hover,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .social-link:first-child:hover,
+    body.is-contact-page #page-contact > .app-office-contact-banner .social-link:first-child:hover {
         padding-left: 0;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .contact-link-value,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .contact-link-value,
+    body.is-contact-page #page-contact > .app-office-contact-banner .contact-link-value {
+        word-break: normal;
+        overflow-wrap: break-word;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .office-map-link,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .office-map-link,
+    body.is-contact-page #page-contact > .app-office-contact-banner .office-map-link {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        background: transparent;
+        border: none;
+        border-left: 1px solid var(--contact-hairline, color-mix(in srgb, var(--text) 10%, transparent));
+        border-radius: 0;
+        color: inherit;
+        min-height: 0;
+        padding: 0 0 0 28px;
+    }
+
+    body.is-contact-page #page-contact > .app-office-contact-banner .office-map-link .contact-link-label,
+    body.is-contact-page #page-contact > .app-office-contact-banner .office-map-link .contact-link-value,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .office-map-link .contact-link-label,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner .office-map-link .contact-link-value {
+        color: inherit;
     }
 }
 
 @media (max-width: 900px) {
-    body:has(#page-catalogue.active) .app {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
+    body:has(#page-catalogue.active) .panel-left, body.is-catalogue-page .panel-left{
+        display: flex;
     }
 
-    body:has(#page-catalogue.active) .panel-left {
-        display: none;
-    }
-
-    body:has(#page-catalogue.active) .panel-right {
+    body:has(#page-catalogue.active) .panel-right, body.is-catalogue-page .panel-right{
         max-height: none;
         overflow-y: visible;
     }
 
-    body:has(#page-catalogue.active) .catalogue-item {
-        padding: 16px 2px;
+    body:has(#page-catalogue.active) .catalogue-item, body.is-catalogue-page .catalogue-item{
+        padding: 16px 4px;
     }
 
-    body:has(#page-catalogue.active) .catalogue-item-name,
-    body:has(#page-catalogue.active) .section-header-title {
+    body:has(#page-catalogue.active) .catalogue-item-name, body.is-catalogue-page .catalogue-item-name,
+    body:has(#page-catalogue.active) .section-header-title, body.is-catalogue-page .section-header-title{
         font-size: 16px;
         line-height: 1.35;
     }
@@ -1946,23 +2206,23 @@ body.is-contact-page .app-office-contact-banner {
     }
 
     /* Contacto en el móvil: la foto del showroom queda fija detrás y se desplazan las fichas. */
-    body:has(#page-contact.active) .app::before,
+    body:has(#page-contact.active) .app::before, body.is-contact-page .app::before,
     body.is-contact-page .app::before {
         content: "";
         position: fixed;
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        background: url("media/brand/products/showroom-indu-2.jpg") center center / cover no-repeat;
+        background: url("media/brand/products/printit-brand-showroom-indu.jpg") center center / cover no-repeat;
         opacity: 0.22;
     }
 
-    [data-theme="light"] body:has(#page-contact.active) .app::before,
+    [data-theme="light"] body:has(#page-contact.active), [data-theme="light"] body.is-contact-page, [data-theme="light"] body.is-contact-page .app::before,
     [data-theme="light"] body.is-contact-page .app::before {
         opacity: 0.14;
     }
 
-    body:has(#page-contact.active) .app,
+    body:has(#page-contact.active) .app, body.is-contact-page .app,
     body.is-contact-page .app {
         position: relative;
         isolation: isolate;
@@ -1972,19 +2232,19 @@ body.is-contact-page .app-office-contact-banner {
         flex-direction: column;
     }
 
-    body:has(#page-contact.active) .panel-left,
+    body:has(#page-contact.active) .panel-left, body.is-contact-page .panel-left,
     body.is-contact-page .panel-left {
         display: none;
     }
 
-    body:has(#page-contact.active) .panel-right,
+    body:has(#page-contact.active) .panel-right, body.is-contact-page .panel-right,
     body.is-contact-page .panel-right,
-    body:has(#page-contact.active) #page-contact,
+    body:has(#page-contact.active) #page-contact, body.is-contact-page #page-contact,
     body.is-contact-page #page-contact {
         background: transparent;
     }
 
-    body:has(#page-contact.active) .contact-team-grid,
+    body:has(#page-contact.active) .contact-team-grid, body.is-contact-page .contact-team-grid,
     body.is-contact-page .contact-team-grid {
         display: flex;
         flex-direction: column;
@@ -1992,9 +2252,9 @@ body.is-contact-page .app-office-contact-banner {
         padding-top: 8px;
     }
 
-    body:has(#page-contact.active) .contact-page--architect .profile-card,
+    body:has(#page-contact.active) .contact-page--architect .profile-card, body.is-contact-page .contact-page--architect .profile-card,
     body.is-contact-page .contact-page--architect .profile-card,
-    body:has(#page-contact.active) .app-office-contact-banner,
+    body:has(#page-contact.active) .app-office-contact-banner, body.is-contact-page .app-office-contact-banner,
     body.is-contact-page .app-office-contact-banner {
         background: color-mix(in srgb, var(--bg) 86%, transparent);
         border: 1px solid var(--border);
@@ -2003,17 +2263,17 @@ body.is-contact-page .app-office-contact-banner {
         box-shadow: none;
     }
 
-    body:has(#page-contact.active) .contact-page--architect .profile-card + .profile-card,
+    body:has(#page-contact.active) .contact-page--architect .profile-card + .profile-card, body.is-contact-page .contact-page--architect .profile-card + .profile-card,
     body.is-contact-page .contact-page--architect .profile-card + .profile-card {
         border-top: 1px solid var(--border);
     }
 
-    body:has(#page-contact.active) .contact-page--architect .profile-name,
+    body:has(#page-contact.active) .contact-page--architect .profile-name, body.is-contact-page .contact-page--architect .profile-name,
     body.is-contact-page .contact-page--architect .profile-name {
         font-size: 1.45rem;
     }
 
-    body:has(#page-contact.active) .contact-page--architect .social-link,
+    body:has(#page-contact.active) .contact-page--architect .social-link, body.is-contact-page .contact-page--architect .social-link,
     body.is-contact-page .contact-page--architect .social-link {
         display: flex;
         flex-direction: column;
@@ -2027,7 +2287,7 @@ body.is-contact-page .app-office-contact-banner {
         background: color-mix(in srgb, var(--bg-card) 78%, transparent);
     }
 
-    body:has(#page-contact.active) .app-office-contact-banner .office-map-link,
+    body:has(#page-contact.active) .app-office-contact-banner .office-map-link, body.is-contact-page .app-office-contact-banner .office-map-link,
     body.is-contact-page .app-office-contact-banner .office-map-link {
         display: flex;
         flex-direction: column;
@@ -2041,13 +2301,13 @@ body.is-contact-page .app-office-contact-banner {
         padding: 12px 14px;
     }
 
-    body:has(#page-contact.active) #page-contact > .app-office-contact-banner,
+    body:has(#page-contact.active) #page-contact > .app-office-contact-banner, body.is-contact-page #page-contact > .app-office-contact-banner,
     body.is-contact-page #page-contact > .app-office-contact-banner {
         margin-top: 16px;
     }
 
-    body:has(#page-contact.active) .app-office-contact-banner .office-map-link .contact-link-label,
-    body:has(#page-contact.active) .app-office-contact-banner .office-map-link .contact-link-value,
+    body:has(#page-contact.active) .app-office-contact-banner .office-map-link .contact-link-label, body.is-contact-page .app-office-contact-banner .office-map-link .contact-link-label,
+    body:has(#page-contact.active) .app-office-contact-banner .office-map-link .contact-link-value, body.is-contact-page .app-office-contact-banner .office-map-link .contact-link-value,
     body.is-contact-page .app-office-contact-banner .office-map-link .contact-link-label,
     body.is-contact-page .app-office-contact-banner .office-map-link .contact-link-value {
         color: #fff;
@@ -2180,6 +2440,29 @@ body.is-contact-page .app-office-contact-banner {
 @keyframes printitPageIn {
     from { opacity: 0; }
     to { opacity: 1; }
+}
+
+html.printit-boot-product #page-home,
+html.printit-boot-product #page-catalogue,
+html.printit-boot-product #page-contact,
+html.printit-boot-catalogue #page-home,
+html.printit-boot-catalogue #page-product,
+html.printit-boot-catalogue #page-contact,
+html.printit-boot-contact #page-home,
+html.printit-boot-contact #page-catalogue,
+html.printit-boot-contact #page-product {
+    display: none !important;
+}
+
+html.printit-boot-product #page-product,
+html.printit-boot-catalogue #page-catalogue,
+html.printit-boot-contact #page-contact {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    animation: none;
 }
 
 .catalogue-list {
@@ -2549,7 +2832,7 @@ body.is-contact-page .app-office-contact-banner {
 
 .catalogue-branch-title {
     font-weight: 500;
-    color: #fff;
+    color: var(--text);
 }
 
 .catalogue-branch-meta {
@@ -3257,6 +3540,38 @@ a.filter-pill {
     color: var(--text-secondary);
     font-weight: 600;
     letter-spacing: 0.01em;
+}
+
+/* Índice: el título manda y el uso queda debajo, con aire. */
+#page-catalogue .catalogue-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 32px 4px 14px;
+    margin-top: 12px;
+}
+
+#page-catalogue .catalogue-section-header:first-child {
+    margin-top: 0;
+    padding-top: 4px;
+}
+
+#page-catalogue .section-header-title {
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+}
+
+#page-catalogue .section-header-tags {
+    display: block;
+    max-width: 34em;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
 }
 
 /* Hidden items for filtering */
@@ -4374,8 +4689,12 @@ html[data-theme='light'] .product-spec-sheet--viste .rigidos-flow-step-num {
     margin-bottom: 12px;
 }
 
+/* Una vista ocupa la columna. Varias se reparten en ella, acabados siempre a la derecha. */
 .product-profile-finish-col--profile .sheet-profile-cards {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+    gap: 10px;
+    width: 100%;
 }
 
 .product-profile-finish-col--finish .product-finish-swatches {
@@ -4426,8 +4745,9 @@ html[data-theme='light'] .product-spec-sheet--viste .rigidos-flow-step-num {
 }
 
 .product-profile-finish-col--profile .sheet-profile-thumb--peek {
-    aspect-ratio: auto;
-    height: 84px;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    height: auto;
     position: relative;
     overflow: hidden;
     cursor: zoom-in;
@@ -4967,24 +5287,28 @@ html[data-theme="light"] .page--custom-made .custom-made-lead-cap-text strong {
 }
 
 /* product-custom.html: producto Custom a ancho completo (sin panel izquierdo ni galería portfolio) */
-body.page-layout-custom-solo .app:has(#page-product.active) {
+html.printit-boot-product body.page-layout-custom-solo .app,
+body.page-layout-custom-solo .app:has(#page-product.active), body.page-layout-custom-solo.is-product-page .app, body.page-layout-custom-solo body.is-product-page .app{
     grid-template-columns: 1fr;
 }
 
-body.page-layout-custom-solo .app:has(#page-product.active) .panel-left {
+html.printit-boot-product body.page-layout-custom-solo .panel-left,
+body.page-layout-custom-solo .app:has(#page-product.active) .panel-left, body.page-layout-custom-solo.is-product-page .app .panel-left, body.page-layout-custom-solo body.is-product-page .app .panel-left{
     display: none !important;
 }
 
-body.page-layout-custom-solo .app:has(#page-product.active) .panel-right {
+html.printit-boot-product body.page-layout-custom-solo .panel-right,
+body.page-layout-custom-solo .app:has(#page-product.active) .panel-right, body.page-layout-custom-solo.is-product-page .app .panel-right, body.page-layout-custom-solo body.is-product-page .app .panel-right{
     max-height: none;
     min-height: calc(100vh - var(--gap) * 2);
 }
 
-body.page-layout-custom-solo:has(#page-product.active) {
+html.printit-boot-product body.page-layout-custom-solo,
+body.page-layout-custom-solo:has(#page-product.active), body.page-layout-custom-solo.is-product-page{
     overflow-x: clip;
 }
 
-body.page-layout-custom-solo .app:has(#page-product.active) #page-product .footer-bar {
+body.page-layout-custom-solo .app:has(#page-product.active) #page-product .footer-bar, body.page-layout-custom-solo.is-product-page .app #page-product .footer-bar, body.page-layout-custom-solo body.is-product-page .app #page-product .footer-bar{
     width: 100vw;
     max-width: 100vw;
     box-sizing: border-box;
@@ -5034,20 +5358,81 @@ body.page-layout-custom-solo .app:has(#page-product.active) #page-product .foote
     transform: none !important;
 }
 
-/* Controles nativos: play/pausa sí; volumen y fullscreen no (sin audio; ya hay escaparate) */
-video::-webkit-media-controls-mute-button,
-video::-webkit-media-controls-toggle-closed-captions-button,
-video::-webkit-media-controls-volume-slider,
-video::-webkit-media-controls-volume-control-container,
-video::-webkit-media-controls-volume-control-hover-background,
-video::-webkit-media-controls-fullscreen-button {
-    display: none !important;
+.printit-video-host--relative {
+    position: relative;
 }
 
-video::-moz-media-controls-mute-button,
-video::-moz-media-controls-volume-slider,
-video::-moz-media-controls-fullscreen-button {
-    display: none !important;
+/* Solo los controles tienen fondo: el fotograma no recibe filtros ni capas de sombra. */
+.printit-video-controls {
+    position: absolute;
+    inset: auto 8px 8px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.printit-video-host:hover > .printit-video-controls,
+.printit-video-controls:focus-within {
+    opacity: 1;
+}
+
+.printit-video-host:hover > .printit-video-controls > *,
+.printit-video-controls:focus-within > * {
+    pointer-events: auto;
+}
+
+.printit-video-toggle {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: #171719;
+    color: #fff;
+    cursor: pointer;
+}
+
+.printit-video-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.printit-video-controls.is-playing .printit-video-play,
+.printit-video-controls:not(.is-playing) .printit-video-pause,
+.printit-video-seek:disabled,
+video[data-printit-exclusive-off="1"] + .printit-video-controls .printit-video-seek {
+    display: none;
+}
+
+.printit-video-seek {
+    width: min(45%, 160px);
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.printit-video-controls :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+    body:not(.page-layout-custom-solo) #page-product .product-gallery video:not([data-dual-clip])
+        + .printit-video-controls .printit-video-seek {
+        display: none;
+    }
+}
+
+@media (hover: none) or (pointer: coarse) {
+    .printit-video-controls { opacity: 1; }
+    .printit-video-controls > * { pointer-events: auto; }
+    .printit-video-toggle { width: 44px; height: 44px; }
 }
 
 /* DALI / Casambi — diagrama de sistema en galería (encuadre 4/5) */
@@ -6128,6 +6513,8 @@ video::-moz-media-controls-fullscreen-button {
     background: var(--bg-card);
     border-radius: var(--radius);
     border: 1px solid var(--border);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1400px;
 }
 
 .sheet-header {
@@ -6235,8 +6622,8 @@ video::-moz-media-controls-fullscreen-button {
     height: 50px;
     margin-inline: auto;
     background-color: var(--accent);
-    -webkit-mask-image: url("media/brand/icon-radiacion-electromagnetica-mask.png");
-    mask-image: url("media/brand/icon-radiacion-electromagnetica-mask.png");
+    -webkit-mask-image: url("media/brand/printit-brand-icon-emf-mask.png");
+    mask-image: url("media/brand/printit-brand-icon-emf-mask.png");
     -webkit-mask-position: center;
     mask-position: center;
     -webkit-mask-size: contain;
@@ -6277,8 +6664,8 @@ img.lighting-feature-badge-icon--eco {
     background-color: var(--accent);
     object-fit: none;
     object-position: -9999px -9999px;
-    -webkit-mask-image: url("media/brand/icon-reciclaje-eco.png");
-    mask-image: url("media/brand/icon-reciclaje-eco.png");
+    -webkit-mask-image: url("media/brand/printit-brand-icon-eco.png");
+    mask-image: url("media/brand/printit-brand-icon-eco.png");
     -webkit-mask-mode: luminance;
     mask-mode: luminance;
     -webkit-mask-size: contain;
@@ -6719,15 +7106,6 @@ svg.lighting-feature-badge-icon {
     min-width: 0;
 }
 
-.footer-logo {
-    height: 22px;
-    width: auto;
-    max-width: 100px;
-    object-fit: contain;
-    flex-shrink: 0;
-    opacity: 0.92;
-}
-
 .footer-bar a {
     color: var(--text-muted);
     transition: var(--transition);
@@ -6854,7 +7232,7 @@ svg.lighting-feature-badge-icon {
     .app {
         grid-template-columns: 1fr;
         grid-template-rows: min(42vh, 320px) auto;
-        min-height: 100dvh;
+        min-height: var(--app-vh);
         padding: max(var(--gap), env(safe-area-inset-top, 0px))
             max(var(--gap), env(safe-area-inset-right, 0px))
             max(var(--gap), env(safe-area-inset-bottom, 0px))
@@ -6876,17 +7254,11 @@ svg.lighting-feature-badge-icon {
         max-width: 100%;
     }
 
-    /* En el índice de aplicaciones el vídeo de la izquierda tapa la lista. */
-    body:has(#page-catalogue.active) .app {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
+    body:has(#page-catalogue.active) .panel-left, body.is-catalogue-page .panel-left{
+        display: flex;
     }
 
-    body:has(#page-catalogue.active) .panel-left {
-        display: none;
-    }
-
-    body:has(#page-catalogue.active) .panel-right {
+    body:has(#page-catalogue.active) .panel-right, body.is-catalogue-page .panel-right{
         max-height: none;
         overflow-y: visible;
     }
@@ -6908,7 +7280,7 @@ svg.lighting-feature-badge-icon {
 
     body.is-home-page .app {
         margin: 0;
-        min-height: 100dvh;
+        min-height: var(--app-vh);
         gap: var(--gap);
     }
 
@@ -6972,7 +7344,7 @@ svg.lighting-feature-badge-icon {
         margin-top: 12px;
     }
 
-    .panel-right:has(#page-home.active) {
+    .panel-right:has(#page-home.active), body.is-home-page .panel-right{
         padding-bottom: max(var(--gap), env(safe-area-inset-bottom, 0px));
     }
 
@@ -7104,21 +7476,21 @@ svg.lighting-feature-badge-icon {
     }
 
     /* Ficha producto (móvil): sin escaparate; categorías fijas arriba */
-    .app:has(#page-product.active) {
+    .app:has(#page-product.active), body.is-product-page .app{
         grid-template-columns: 1fr;
         grid-template-rows: auto;
     }
 
-    .app:has(#page-product.active) .panel-left {
+    .app:has(#page-product.active) .panel-left, body.is-product-page .app .panel-left{
         display: none;
     }
 
-    .app:has(#page-product.active) .panel-right {
+    .app:has(#page-product.active) .panel-right, body.is-product-page .app .panel-right{
         padding-top: 92px;
         padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
     }
 
-    body:has(#page-product.active) #panel-right #page-product .top-nav {
+    body:has(#page-product.active) #panel-right #page-product .top-nav, body.is-product-page #panel-right #page-product .top-nav{
         position: static;
         top: auto;
         bottom: auto;
@@ -7145,29 +7517,29 @@ svg.lighting-feature-badge-icon {
         box-shadow: none;
     }
 
-    body:has(#page-product.active) #panel-right #page-product .top-nav.animate-in {
+    body:has(#page-product.active) #panel-right #page-product .top-nav.animate-in, body.is-product-page #panel-right #page-product .top-nav.animate-in{
         animation: none;
     }
 
-    body:has(#page-product.active) #page-product .top-nav .nav-brand {
+    body:has(#page-product.active) #page-product .top-nav .nav-brand, body.is-product-page #page-product .top-nav .nav-brand{
         display: flex !important;
         flex: 0 0 auto;
         min-width: 0;
     }
 
-    body:has(#page-product.active) #page-product .top-nav .nav-logo {
+    body:has(#page-product.active) #page-product .top-nav .nav-logo, body.is-product-page #page-product .top-nav .nav-logo{
         height: 34px;
         max-width: 108px;
     }
 
-    body:has(#page-product.active) #page-product .top-nav {
+    body:has(#page-product.active) #page-product .top-nav, body.is-product-page #page-product .top-nav{
         flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
     }
 
-    body:has(#page-product.active) #page-product .top-nav .nav-links {
+    body:has(#page-product.active) #page-product .top-nav .nav-links, body.is-product-page #page-product .top-nav .nav-links{
         flex: 0 0 auto;
         width: auto;
         margin-left: auto;
@@ -7175,7 +7547,7 @@ svg.lighting-feature-badge-icon {
         gap: 2px 12px;
     }
 
-    body:has(#page-product.active) #page-product .top-nav .nav-links a {
+    body:has(#page-product.active) #page-product .top-nav .nav-links a, body.is-product-page #page-product .top-nav .nav-links a{
         font-size: 11px;
         padding: 6px 0;
         border-radius: 0;
@@ -7183,9 +7555,9 @@ svg.lighting-feature-badge-icon {
     }
 
     body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
-    body:has(#page-product.active) #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
+    body:has(#page-product.active) #catalogue-filter-nav.catalogue-filter-nav--mobile-dock, body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
     body.is-product-page #catalogue-filter-nav,
-    body:has(#page-product.active) #catalogue-filter-nav {
+    body:has(#page-product.active) #catalogue-filter-nav, body.is-product-page #catalogue-filter-nav{
         position: fixed;
         top: 0;
         bottom: auto;
@@ -7212,9 +7584,9 @@ svg.lighting-feature-badge-icon {
     }
 
     body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock.animate-in,
-    body:has(#page-product.active) #catalogue-filter-nav.catalogue-filter-nav--mobile-dock.animate-in,
+    body:has(#page-product.active) #catalogue-filter-nav.catalogue-filter-nav--mobile-dock.animate-in, body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock.animate-in,
     body.is-product-page #catalogue-filter-nav.animate-in,
-    body:has(#page-product.active) #catalogue-filter-nav.animate-in {
+    body:has(#page-product.active) #catalogue-filter-nav.animate-in, body.is-product-page #catalogue-filter-nav.animate-in{
         animation: fadeInMobileFilterDock 0.45s ease-out both;
     }
 
@@ -7231,16 +7603,16 @@ svg.lighting-feature-badge-icon {
     }
 
     [data-theme="light"] body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
-    [data-theme="light"] body:has(#page-product.active) #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
+    [data-theme="light"] body:has(#page-product.active), [data-theme="light"] body.is-product-page, [data-theme="light"] body.is-product-page #catalogue-filter-nav.catalogue-filter-nav--mobile-dock,
     [data-theme="light"] body.is-product-page #catalogue-filter-nav,
-    [data-theme="light"] body:has(#page-product.active) #catalogue-filter-nav {
+    [data-theme="light"] body:has(#page-product.active), [data-theme="light"] body.is-product-page, [data-theme="light"] body.is-product-page #catalogue-filter-nav{
         border-bottom-color: var(--border);
         background: var(--bg);
         box-shadow: none;
     }
 
     /* Índice: navegación fija arriba y, justo debajo, las seis categorías */
-    body:has(#page-catalogue.active) #page-catalogue > .top-nav {
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav, body.is-catalogue-page #page-catalogue > .top-nav{
         position: fixed;
         top: 0;
         right: 0;
@@ -7269,18 +7641,18 @@ svg.lighting-feature-badge-icon {
         animation: none;
     }
 
-    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-brand {
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-brand, body.is-catalogue-page #page-catalogue > .top-nav .nav-brand{
         display: none !important;
     }
 
-    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-links {
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-links, body.is-catalogue-page #page-catalogue > .top-nav .nav-links{
         flex: 1 1 auto;
         width: 100%;
         justify-content: space-between;
         gap: 0;
     }
 
-    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-links a {
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-links a, body.is-catalogue-page #page-catalogue > .top-nav .nav-links a{
         flex: 1 1 0;
         text-align: center;
         font-size: 11px;
@@ -7293,13 +7665,13 @@ svg.lighting-feature-badge-icon {
         color: var(--text-muted);
     }
 
-    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-links a.active {
+    body:has(#page-catalogue.active) #page-catalogue > .top-nav .nav-links a.active, body.is-catalogue-page #page-catalogue > .top-nav .nav-links a.active{
         background: transparent;
         color: var(--text);
         box-shadow: inset 0 -2px 0 var(--accent);
     }
 
-    body:has(#page-catalogue.active) #catalogue-filter-nav {
+    body:has(#page-catalogue.active) #catalogue-filter-nav, body.is-catalogue-page #catalogue-filter-nav{
         position: fixed;
         top: calc(46px + env(safe-area-inset-top, 0px));
         left: 0;
@@ -7314,16 +7686,27 @@ svg.lighting-feature-badge-icon {
         border-bottom: 1px solid var(--border);
     }
 
-    body:has(#page-catalogue.active) #page-catalogue {
+    body.has-site-frame.is-catalogue-page .app {
         padding-top: calc(138px + env(safe-area-inset-top, 0px));
     }
 
-    body:has(#page-catalogue.active) .panel-right {
+    body.has-site-frame.is-catalogue-page .panel-left {
+        top: 0;
+        height: 100%;
+        min-height: 0;
+        max-height: 100%;
+    }
+
+    body.is-catalogue-page .catalogue-section-header {
+        scroll-margin-top: calc(138px + env(safe-area-inset-top, 0px));
+    }
+
+    body:has(#page-catalogue.active) .panel-right, body.is-catalogue-page .panel-right{
         padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     }
 
     body.is-product-page #page-product .catalogue-filter-nav,
-    body:has(#page-product.active) #page-product .catalogue-filter-nav {
+    body:has(#page-product.active) #page-product .catalogue-filter-nav, body.is-product-page #page-product .catalogue-filter-nav{
         margin-top: 0;
         margin-bottom: 0;
     }
@@ -7715,11 +8098,6 @@ svg.lighting-feature-badge-icon {
         gap: 10px;
     }
 
-    .footer-logo {
-        height: 18px;
-        max-width: 88px;
-    }
-
     .carousel-btn {
         opacity: 0.92;
     }
@@ -7735,7 +8113,7 @@ svg.lighting-feature-badge-icon {
         right: 12px;
     }
 
-    body.page-layout-custom-solo .app:has(#page-product.active) #page-product .footer-bar {
+    body.page-layout-custom-solo .app:has(#page-product.active) #page-product .footer-bar, body.page-layout-custom-solo.is-product-page .app #page-product .footer-bar, body.page-layout-custom-solo body.is-product-page .app #page-product .footer-bar{
         width: 100% !important;
         max-width: 100% !important;
         margin-left: 0 !important;
@@ -8345,32 +8723,18 @@ h6 {
     html { zoom: var(--pi-rz, 1); }
     body { min-height: calc(100vh / var(--pi-rz, 1)); }
     .app { min-height: calc(100vh / var(--pi-rz, 1)); }
-    body.has-site-frame { --home-frame-margin: clamp(16px, calc(2.2vw / var(--pi-rz, 1)), 26px); --home-frame-inner: clamp(14px, calc(1.6vw / var(--pi-rz, 1)), 20px); --site-frame-content-height: calc(
-        calc(100dvh / var(--pi-rz, 1)) - var(--site-frame-inset-top) - var(--site-frame-inset-bottom)
-    ); }
-    body.has-site-frame::after { top: calc(
-        max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
-        + (calc(100dvh / var(--pi-rz, 1))
-            - max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
-            - max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px)))
-          * var(--home-frame-right-ratio)
-        + var(--home-frame-dot-gap)
-    ); }
-    body.is-home-page .app { min-height: calc(100vh / var(--pi-rz, 1)); min-height: calc(100dvh / var(--pi-rz, 1)); gap: clamp(14px, calc(1.8vw / var(--pi-rz, 1)), 24px); }
-    body.is-home-page .panel-right { max-height: calc(
-        calc(100dvh / var(--pi-rz, 1))
-        - max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
-        - max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px))
-        - (var(--home-frame-inner) * 2)
-    ); }
-    body.is-home-page .panel-left { height: calc(
-        calc(100dvh / var(--pi-rz, 1))
-        - max(var(--home-frame-margin), env(safe-area-inset-top, 0px))
-        - max(var(--home-frame-margin), env(safe-area-inset-bottom, 0px))
-        - (var(--home-frame-inner) * 2)
-        - clamp(14px, calc(1.8vw / var(--pi-rz, 1)), 24px)
-    ); }
+    body.has-site-frame { --home-frame-margin: clamp(16px, calc(2.2vw / var(--pi-rz, 1)), 26px); --home-frame-inner: clamp(14px, calc(1.6vw / var(--pi-rz, 1)), 20px); }
+    body.is-home-page .app { min-height: calc(100vh / var(--pi-rz, 1)); min-height: calc(var(--app-vh) / var(--pi-rz, 1)); gap: clamp(14px, calc(1.8vw / var(--pi-rz, 1)), 24px); }
+    body.is-home-page .panel-left {
+        --showcase-panel-height: calc(var(--site-frame-content-height) - clamp(14px, calc(1.8vw / var(--pi-rz, 1)), 24px));
+        height: var(--showcase-panel-height);
+    }
     .panel-left { height: calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2); }
+    /* Las unidades de contenedor no escalan igual entre navegadores con el zoom de TV. */
+    body:is(.is-home-page, .is-catalogue-page, :has(#page-catalogue.active)) .image-showcase {
+        --showcase-portrait-width: calc(var(--showcase-panel-height, var(--site-frame-content-height)) * 9 / 16);
+        height: min(100%, calc(var(--showcase-portrait-width) * 16 / 9));
+    }
     .panel-right { max-height: calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2); }
     #page-product .top-nav .nav-logo { max-width: min(500px, calc(54vw / var(--pi-rz, 1))); }
     #page-home.active { gap: clamp(40px, calc(5.5vw / var(--pi-rz, 1)), 72px); }
@@ -8395,11 +8759,11 @@ h6 {
     .contact-page--architect .profile-name { font-size: clamp(1.35rem, calc(2.2vw / var(--pi-rz, 1)), 1.65rem); }
     body.is-contact-page .app-office-contact-banner .profile-name,
 body:has(#page-contact.active) .app-office-contact-banner .profile-name { font-size: clamp(1.2rem, calc(2vw / var(--pi-rz, 1)), 1.45rem); }
-    @media (min-width: 901px) { body:has(#page-contact.active) .panel-right,
+    @media (min-width: 901px) { body:has(#page-contact.active) .panel-right, @media (min-width: 901px) { body.is-contact-page .panel-right,
     body.is-contact-page .panel-right { min-height: var(--site-frame-content-height, calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2)); } }
-    @media (min-width: 901px) { body:has(#page-contact.active) .panel-left,
+    @media (min-width: 901px) { body:has(#page-contact.active) .panel-left, @media (min-width: 901px) { body.is-contact-page .panel-left,
     body.is-contact-page .panel-left { max-height: var(--site-frame-content-height, calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2)); } }
-    @media (min-width: 901px) { body:has(#page-contact.active) #page-contact,
+    @media (min-width: 901px) { body:has(#page-contact.active) #page-contact, @media (min-width: 901px) { body.is-contact-page #page-contact,
     body.is-contact-page #page-contact { min-height: calc(calc(100vh / var(--pi-rz, 1)) - var(--gap) * 2); } }
     .filter-bar { gap: clamp(3px, calc(0.85vw / var(--pi-rz, 1)), 12px); }
     .catalogue-filter-nav { gap: clamp(4px, calc(1vw / var(--pi-rz, 1)), 14px); }
@@ -8435,5 +8799,10 @@ body:has(#page-contact.active) .app-office-contact-banner .profile-name { font-s
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .image-showcase video,
+  .image-showcase video#showcase-img,
+  .image-showcase img#showcase-img {
+    transition: none !important;
   }
 }

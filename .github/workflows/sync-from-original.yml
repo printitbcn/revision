@@ -1,8 +1,6 @@
 name: Sync from original catalog (read-only)
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:

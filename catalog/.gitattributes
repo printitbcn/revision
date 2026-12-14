@@ -1,3 +1,0 @@
-*.sh text eol=lf
-media/**/*.mov filter=lfs diff=lfs merge=lfs -text
-media/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
