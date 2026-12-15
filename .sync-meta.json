@@ -608,5 +608,11 @@
       ],
       "fecha": "2026-12-08T01:19:15.712Z"
     }
+  ],
+  "lastSyncAt": "2026-12-15T10:34:30Z",
+  "source": "PRINT-IT-PROP-CATALOGO (local)",
+  "note": "Manual publish: totems/photocalls labels + mobile UX + product-photocalls",
+  "history": [
+    "2026-12-15T10:34:30Z local PROP"
   ]
 }
